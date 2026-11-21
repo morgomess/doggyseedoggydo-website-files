@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is Your Dog Ready for a Sitter or a Trip? Free Quiz | Doggy See, Doggy Do</title>
+<meta name="description" content="Eight quick taps. Get a free readiness score out of 100 and the top things to sort before you leave your dog with a sitter, at boarding, or take them along.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://doggyseedoggydo.com/travel-ready/">
+<meta name="theme-color" content="#FFD600">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xhu42tzbp5");
+</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://doggyseedoggydo.com/#organization","name":"Doggy See, Doggy Do","url":"https://doggyseedoggydo.com/","logo":"https://doggyseedoggydo.com/favicon.svg","email":"doggysee.doggydo@yahoo.com","publishingPrinciples":"https://doggyseedoggydo.com/editorial-standards/","correctionsPolicy":"https://doggyseedoggydo.com/corrections/","sameAs":["https://www.instagram.com/doggysee.doggydo/"]}</script>
+<style>
+/* Lead magnet: travel readiness quiz. Uses the site tokens from /styles.css. */
+.qz-stage{background:var(--yellow);border-bottom:var(--border);padding:24px 16px 36px;}
+.qz-intro{max-width:640px;margin:0 auto 18px;}
+.qz-intro .hero-badge{margin-bottom:10px;}
+.qz-intro h1{font-size:clamp(2.3rem,10vw,3.8rem);line-height:.96;letter-spacing:1px;margin-bottom:6px;}
+.qz-intro p{font-size:.98rem;font-weight:700;}
+.qz-card{max-width:640px;margin:0 auto;background:#fff;border:3px solid var(--dark);border-radius:var(--radius);box-shadow:5px 5px 0 var(--dark);padding:16px 16px 18px;}
+.qz-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:900;min-height:28px;}
+.qz-back{background:none;border:0;font:inherit;font-weight:900;font-size:.85rem;cursor:pointer;padding:4px 0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;}
+.qz-back[hidden]{display:none;}
+.qz-back:hover{color:var(--orange);}
+.qz-progress{height:12px;border:2.5px solid var(--dark);border-radius:999px;background:var(--offwhite);overflow:hidden;margin:8px 0 18px;}
+.qz-progress span{display:block;height:100%;width:0;background:var(--orange);transition:width .25s;}
+.qz-ico{display:grid;place-items:center;width:54px;height:54px;font-size:1.6rem;background:var(--yellow);border:2.5px solid var(--dark);border-radius:50%;margin-bottom:10px;}
+.qz-q{font-family:var(--font-body);font-weight:900;font-size:1.38rem;line-height:1.2;letter-spacing:-.015em;margin-bottom:16px;outline:none;}
+.qz-opts{display:grid;gap:10px;}
+.qz-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 14px;background:#fff;border:var(--border);border-radius:12px;box-shadow:3px 3px 0 var(--dark);font:inherit;font-weight:800;font-size:1rem;line-height:1.3;color:var(--dark);text-align:left;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s;}
+.qz-opt:hover{background:#fffbe0;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--dark);}
+.qz-opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+.qz-opt.is-picked{background:var(--yellow);transform:translate(1px,1px);box-shadow:1px 1px 0 var(--dark);}
+.qz-key{flex:0 0 32px;height:32px;display:grid;place-items:center;border:2px solid var(--dark);border-radius:50%;background:var(--offwhite);font-weight:900;font-size:.8rem;}
+.qz-opt.is-picked .qz-key{background:var(--dark);color:#fff;}
+.qz-fine{max-width:640px;margin:14px auto 0;font-size:.76rem;font-weight:700;color:#333;text-align:center;}
+/* result */
+.rs[hidden]{display:none;}
+.rs-wrap{max-width:640px;margin:0 auto;}
+.rs-score{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;}
+.rs-ring{--p:0;width:118px;height:118px;border-radius:50%;background:conic-gradient(var(--orange) calc(var(--p)*1%),#f0efe8 0);border:3px solid var(--dark);display:grid;place-items:center;}
+.rs-ring-in{width:88px;height:88px;border-radius:50%;background:#fff;border:2.5px solid var(--dark);display:grid;place-items:center;text-align:center;line-height:1;}
+.rs-num{font-family:var(--font-display);font-size:2.6rem;letter-spacing:1px;}
+.rs-of{display:block;font-size:.7rem;font-weight:900;color:#555;margin-top:-2px;}
+.rs-tier{display:inline-block;font-family:var(--font-display);font-size:1.9rem;line-height:1;letter-spacing:1px;margin-bottom:6px;}
+.rs-line{font-size:.92rem;line-height:1.45;font-weight:700;}
+.rs-h{font-family:var(--font-body);font-weight:900;font-size:1.05rem;letter-spacing:-.01em;margin:22px 0 10px;}
+.gap-list{display:grid;gap:10px;}
+.gap{display:grid;grid-template-columns:36px 1fr;gap:4px 12px;padding:13px 14px;background:#fff;border:2.5px solid var(--dark);border-radius:12px;}
+.gap-n{grid-row:span 2;width:36px;height:36px;display:grid;place-items:center;background:var(--orange);color:#fff;border:2px solid var(--dark);border-radius:50%;font-family:var(--font-display);font-size:1.15rem;}
+.gap h3{font-family:var(--font-body);font-weight:900;font-size:1rem;line-height:1.25;letter-spacing:-.01em;}
+.gap p{font-size:.88rem;line-height:1.45;color:#333;}
+.gap p a{font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px;}
+.gap-none{padding:14px;background:#eafaf1;border:2.5px solid var(--dark);border-radius:12px;font-size:.92rem;font-weight:700;}
+.locked{position:relative;margin-top:10px;}
+.locked .gap{filter:blur(4.5px);user-select:none;pointer-events:none;background:#fafaf8;}
+.locked .gap+.gap{margin-top:10px;}
+.lock-chip{position:absolute;inset:0;display:grid;place-items:center;z-index:1;}
+.lock-chip a{display:inline-flex;align-items:center;gap:8px;background:var(--dark);color:#fff;border:2.5px solid var(--dark);border-radius:999px;padding:10px 18px;font-weight:900;font-size:.88rem;box-shadow:3px 3px 0 var(--orange);}
+.lock-chip a:hover{background:#333;}
+.rs-actions{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:18px;}
+.rs-retake{background:none;border:0;font:inherit;font-weight:900;font-size:.85rem;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;}
+.rs-retake:hover{color:var(--orange);}
+/* email + offer */
+.qz-below{max-width:640px;margin:0 auto;padding:28px 16px 56px;display:grid;gap:24px;}
+.mail-card{background:#fff;border:3px solid var(--dark);border-radius:var(--radius);box-shadow:5px 5px 0 var(--dark);padding:20px 16px;}
+.mail-card[hidden]{display:none;}
+.mail-card h2{font-family:var(--font-body);font-weight:900;font-size:1.25rem;line-height:1.2;letter-spacing:-.02em;margin-bottom:4px;}
+.mail-card>p{font-size:.88rem;color:#444;margin-bottom:12px;}
+.mail-form{display:flex;flex-direction:column;gap:10px;}
+.mail-form input[type="email"]{width:100%;border:var(--border);border-radius:999px;padding:13px 18px;font:inherit;font-size:16px;font-weight:700;background:#fff;}
+.mail-form input[type="email"]:focus{outline:3px solid var(--blue);outline-offset:2px;}
+.mail-form input[aria-invalid="true"]{border-color:var(--red);background:#fff5f5;}
+.mail-form button{width:100%;min-height:50px;border:var(--border);border-radius:999px;padding:12px 22px;background:var(--orange);color:#fff;font:inherit;font-weight:900;font-size:.95rem;box-shadow:3px 3px 0 var(--dark);cursor:pointer;transition:transform .15s,box-shadow .15s;}
+.mail-form button:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-hover);}
+.mail-form button[disabled]{opacity:.7;cursor:wait;transform:none;}
+.form-msg{min-height:1.2em;margin-top:8px;font-size:.84rem;font-weight:800;}
+.form-msg.is-error{color:#c62828;}
+.form-fine{font-size:.76rem;color:#666;margin-top:2px;}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+.form-success{background:#eafaf1;border:var(--border);border-radius:var(--radius);padding:16px;font-size:.92rem;line-height:1.55;outline:none;}
+.form-success strong{display:block;font-size:1.05rem;margin-bottom:6px;}
+.form-success .pill-btn{margin-top:10px;font-weight:900;min-height:46px;}
+.offer{background:#fff;border:3px solid var(--dark);border-radius:var(--radius);box-shadow:6px 6px 0 var(--orange);overflow:hidden;scroll-margin-top:72px;}
+.offer-head{background:var(--dark);color:#fff;padding:18px 16px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.offer-kicker{display:inline-block;background:var(--yellow);color:var(--dark);border:2px solid #fff;border-radius:999px;padding:2px 11px;font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+.offer-head h2{font-size:2.3rem;line-height:.95;color:var(--yellow);}
+.offer-head p{font-size:.86rem;color:#ddd;margin-top:6px;line-height:1.4;}
+.offer-price{flex:0 0 auto;display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--orange);color:#fff;border:3px solid #fff;font-family:var(--font-body);font-weight:900;font-size:1.75rem;letter-spacing:-.02em;transform:rotate(-8deg);}
+.offer-body{padding:18px 16px 20px;}
+.offer-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+.offer-list li{display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:800;line-height:1.25;padding:8px 10px;background:var(--offwhite);border:2px solid var(--dark);border-radius:10px;}
+.offer-list li span{font-size:1.1rem;}
+.offer-trip{font-size:.86rem;font-weight:700;background:#fffbe0;border:2px dashed var(--dark);border-radius:10px;padding:8px 12px;margin-bottom:16px;}
+.offer-trip[hidden]{display:none;}
+.buy-btn{display:flex;justify-content:center;align-items:center;width:100%;min-height:54px;padding:12px 22px;background:var(--orange);color:#fff;border:var(--border);border-radius:999px;box-shadow:4px 4px 0 var(--dark);font-weight:900;font-size:1.02rem;transition:transform .15s,box-shadow .15s;}
+.buy-btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-hover);}
+.buy-btn.is-soon{background:#e9e8e1;color:#555;box-shadow:none;cursor:default;}
+.buy-btn.is-soon:hover{transform:none;}
+.offer-fine{font-size:.76rem;color:#666;text-align:center;margin-top:10px;}
+@media(min-width:641px){
+  .qz-stage{padding:38px 24px 48px;}
+  .qz-card{padding:22px 24px 24px;}
+  .qz-q{font-size:1.6rem;}
+  .qz-opts.cols{grid-template-columns:1fr 1fr;}
+  .rs-ring{width:136px;height:136px;}
+  .rs-ring-in{width:102px;height:102px;}
+  .rs-num{font-size:3rem;}
+  .mail-card{padding:24px;}
+  .mail-form{flex-direction:row;}
+  .mail-form input[type="email"]{flex:1;}
+  .mail-form button{width:auto;}
+  .offer-head{padding:22px 24px 20px;}
+  .offer-body{padding:22px 24px 24px;}
+  .offer-list{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="19" r="7"/><circle cx="7" cy="11" r="3"/><circle cx="13" cy="6" r="3"/><circle cx="21" cy="7" r="3"/><circle cx="26" cy="13" r="3"/></svg><span>Doggy See, Doggy Do</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/faq/">How Do I...?</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/resources/">Resources</a></li>
+      <li><button type="button" class="nav-search" data-search-open aria-label="Search dog questions and guides"><span aria-hidden="true">⌕</span> Search</button></li>
+    </ul>
+    <button type="button" class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu"><span aria-hidden="true">☰</span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/">Home</a>
+  <a href="/faq/">How Do I...?</a>
+  <a href="/blog/">Blog</a>
+  <a href="/resources/">Resources</a>
+  <button type="button" class="mobile-search" data-search-open><span aria-hidden="true">⌕</span> Search</button>
+</div>
+<div class="site-search" id="siteSearch" role="dialog" aria-modal="true" aria-labelledby="siteSearchTitle" hidden>
+  <button type="button" class="search-backdrop" data-search-close aria-label="Close search"></button>
+  <div class="search-panel">
+    <div class="search-head">
+      <div><p class="search-eyebrow">Find the right answer</p><h2 id="siteSearchTitle">What does your dog need?</h2></div>
+      <button type="button" class="search-close" data-search-close aria-label="Close search">×</button>
+    </div>
+    <form class="site-search-form" role="search">
+      <label class="sr-only" for="siteSearchInput">Search dog questions and guides</label>
+      <span aria-hidden="true">⌕</span>
+      <input id="siteSearchInput" type="search" autocomplete="off" placeholder="Try “puppy biting” or “dog won’t eat”">
+    </form>
+    <p class="search-hint" id="searchHint">Search 55 quick answers and 50 deep-dive guides.</p>
+    <div class="search-results" id="siteSearchResults" aria-live="polite"></div>
+  </div>
+</div>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/start/">Start Here</a></li><li><span aria-current="page">Travel Ready Quiz</span></li></ol></nav>
+
+<section class="qz-stage" id="quiz">
+  <div class="qz-intro" id="qzIntro">
+    <div class="hero-badge"><span class="star" aria-hidden="true">✣</span> Free quiz &middot; 1 minute</div>
+    <h1>Is your dog ready for a sitter or a trip?</h1>
+    <p>8 quick taps. Get a score out of 100 and your top fixes.</p>
+  </div>
+
+  <div class="qz-card" id="qzCard">
+    <div class="qz-top">
+      <button type="button" class="qz-back" id="qzBack" hidden>← Back</button>
+      <span id="qzCount" style="margin-left:auto">Question 1 of 8</span>
+    </div>
+    <div class="qz-progress" aria-hidden="true"><span id="qzBar"></span></div>
+    <div id="qzBody" aria-live="polite">
+      <noscript><p class="qz-q">This quiz needs JavaScript. Turn it on to see your score.</p></noscript>
+    </div>
+  </div>
+
+  <div class="rs rs-wrap" id="result" hidden>
+    <div class="qz-card">
+      <div class="rs-score">
+        <div class="rs-ring" id="rsRing"><div class="rs-ring-in"><div><span class="rs-num" id="rsNum">0</span><span class="rs-of">out of 100</span></div></div></div>
+        <div>
+          <h2 class="rs-tier" id="rsTier" tabindex="-1">Almost there</h2>
+          <p class="rs-line" id="rsLine"></p>
+        </div>
+      </div>
+      <h3 class="rs-h" id="rsGapsTitle">Your top 2 gaps</h3>
+      <div class="gap-list" id="rsGaps"></div>
+      <div class="locked" id="rsLocked" hidden>
+        <div id="rsLockedCards" aria-hidden="true"></div>
+        <div class="lock-chip"><a href="#binder" id="rsLockLink"><span aria-hidden="true">🔒</span><span><span id="rsLockText">2 more gaps</span> to fill in with the binder</span></a></div>
+      </div>
+      <div class="rs-actions">
+        <button type="button" class="rs-retake" id="rsRetake">↺ Retake the quiz</button>
+      </div>
+    </div>
+  </div>
+  <p class="qz-fine" id="qzFine">General info only, not veterinary advice. Health questions go to your vet.</p>
+</section>
+
+<div class="qz-below">
+  <section class="mail-card" id="mailCard" hidden aria-labelledby="mailTitle">
+    <h2 id="mailTitle">Get the free travel checklist</h2>
+    <p>The Dog Travel and Sitter Checklist: pack, plan and brief your sitter.</p>
+    <div id="mailWrap">
+      <form class="mail-form" id="mailForm" novalidate aria-labelledby="mailTitle">
+        <label class="sr-only" for="qzEmail">Email address</label>
+        <input id="qzEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email address" required aria-describedby="qzEmailMsg">
+        <div class="hp-field" aria-hidden="true"><label for="qzWebsite">Leave this empty</label><input id="qzWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Send it to me</button>
+      </form>
+      <p class="form-msg" id="qzEmailMsg" role="alert" aria-live="assertive"></p>
+      <p class="form-fine">Free. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <section class="offer" id="binder" aria-labelledby="binderTitle">
+    <div class="offer-head">
+      <div>
+        <span class="offer-kicker">Printable binder</span>
+        <h2 id="binderTitle">The Dog Care Binder</h2>
+        <p>Fill it in once. Print it. Hand it over.</p>
+      </div>
+      <div class="offer-price" aria-label="Price: 7 dollars">$7</div>
+    </div>
+    <div class="offer-body">
+      <ul class="offer-list">
+        <li><span aria-hidden="true">🐶</span>Dog profile</li>
+        <li><span aria-hidden="true">🥣</span>Feeding and meds</li>
+        <li><span aria-hidden="true">⏰</span>Daily routine</li>
+        <li><span aria-hidden="true">☎️</span>Vet and emergency contacts</li>
+        <li><span aria-hidden="true">💛</span>Behavior notes</li>
+        <li><span aria-hidden="true">🏠</span>House notes</li>
+        <li><span aria-hidden="true">🧳</span>Packing by trip type</li>
+      </ul>
+      <p class="offer-trip" id="offerTrip" hidden></p>
+      <a class="buy-btn" id="buyBtn" href="#binder">Get the binder for $7</a>
+      <p class="offer-fine">Fill it in on your phone or computer, then print or save as PDF.</p>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="19" r="7"/><circle cx="7" cy="11" r="3"/><circle cx="13" cy="6" r="3"/><circle cx="21" cy="7" r="3"/><circle cx="26" cy="13" r="3"/></svg><span>Doggy See, Doggy Do</span></div>
+      <p class="footer-brand">Every question. Every stage. Every dog.</p>
+      <div class="social-links" aria-label="Follow Doggy See, Doggy Do"><a href="https://www.instagram.com/doggysee.doggydo/" target="_blank" rel="me noopener noreferrer" aria-label="Follow Doggy See, Doggy Do on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg><span>Instagram</span></a></div>
+    </div>
+    <div>
+      <h2 class="footer-h">Explore</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/faq/">How Do I...</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/resources/">Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Popular Topics</h2>
+      <ul>
+        <li><a href="/topics/puppy-care/">Puppy Care</a></li>
+        <li><a href="/topics/dog-nutrition/">Dog Nutrition</a></li>
+        <li><a href="/topics/dog-training-behavior/">Training &amp; Behavior</a></li>
+        <li><a href="/topics/dog-health/">Health &amp; Wellness</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">The Details</h2>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/editorial-standards/">Editorial Standards</a></li>
+        <li><a href="/corrections/">Corrections</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/affiliate-disclosure/">Affiliate Disclosure</a></li>
+        <li><a href="/disclaimer/">Disclaimer</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer-disclosure">Doggy See, Doggy Do is reader supported. Some links on this site are affiliate links, and we may earn a commission when you buy through them at no extra cost to you. We are not veterinarians, and nothing here replaces advice from your own vet. <a href="/affiliate-disclosure/">Full disclosure</a> and <a href="/disclaimer/">disclaimer</a>.</p>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Doggy See, Doggy Do. Made with <span style="color:var(--red)">❤️</span> for dog people.</span>
+    <span class="footer-bottom-links"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms and Conditions</a></span>
+  </div>
+</footer>
+<script>
+(function(){
+  var button=document.querySelector('.mobile-toggle'),menu=document.getElementById('mobileMenu');
+  if(!button||!menu)return;
+  function setOpen(open){
+    menu.classList.toggle('open',open);
+    button.setAttribute('aria-expanded',String(open));
+    button.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+    document.body.classList.toggle('menu-open',open);
+  }
+  button.addEventListener('click',function(){setOpen(button.getAttribute('aria-expanded')!=='true');});
+  menu.addEventListener('click',function(event){if(event.target.closest('a'))setOpen(false);});
+  document.addEventListener('keydown',function(event){if(event.key==='Escape'&&button.getAttribute('aria-expanded')==='true'){setOpen(false);button.focus();}});
+  document.addEventListener('click',function(event){if(button.getAttribute('aria-expanded')==='true'&&!menu.contains(event.target)&&!button.contains(event.target))setOpen(false);});
+})();
+</script>
+<script>
+(function(){
+  var dialog=document.getElementById('siteSearch'),input=document.getElementById('siteSearchInput'),results=document.getElementById('siteSearchResults'),hint=document.getElementById('searchHint');
+  if(!dialog||!input||!results)return;
+  var entries=null,loadPromise=null,previousFocus=null;
+  function loadEntries(){
+    if(entries)return Promise.resolve(entries);
+    if(!loadPromise)loadPromise=fetch('/search-index.json',{credentials:'same-origin'}).then(function(response){if(!response.ok)throw new Error('Search index unavailable');return response.json();}).then(function(data){entries=data;return data;});
+    return loadPromise;
+  }
+  function clean(value){return value.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+  function escapeHtml(value){return String(value).replace(/[&<>"]/g,function(char){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char];});}
+  function score(entry,query){
+    var title=clean(entry.title),text=clean(entry.text),category=clean(entry.category),tokens=query.split(' ').filter(Boolean),score=0;
+    if(title===query)score+=120; else if(title.indexOf(query)>-1)score+=70;
+    if(text.indexOf(query)>-1)score+=25;
+    tokens.forEach(function(token){if(title.indexOf(token)>-1)score+=18;if(category.indexOf(token)>-1)score+=8;if(text.indexOf(token)>-1)score+=3;});
+    if(tokens.length&&tokens.every(function(token){return (title+' '+text+' '+category).indexOf(token)>-1;}))score+=20;
+    return score;
+  }
+  function card(entry){return '<a class="search-result" href="'+escapeHtml(entry.url)+'"><span class="search-result-type">'+escapeHtml(entry.category)+'</span><strong>'+escapeHtml(entry.title)+'</strong><span>'+escapeHtml(entry.type==='guide'?(entry.meta||entry.text):entry.text)+'</span></a>';}
+  function render(){
+    var query=clean(input.value),url=new URL(window.location.href);
+    if(input.value.trim())url.searchParams.set('q',input.value.trim());else url.searchParams.delete('q');
+    history.replaceState(null,'',url.pathname+url.search+url.hash);
+    if(!query){results.innerHTML='';hint.hidden=false;return;}
+    hint.hidden=true;
+    if(!entries){results.innerHTML='<div class="search-loading">Searching…</div>';return;}
+    var ranked=entries.map(function(entry){return {entry:entry,score:score(entry,query)};}).filter(function(item){return item.score>0;}).sort(function(a,b){return b.score-a.score;});
+    var answers=ranked.filter(function(item){return item.entry.type==='answer';}).slice(0,6),guides=ranked.filter(function(item){return item.entry.type==='guide';}).slice(0,6);
+    if(!answers.length&&!guides.length){results.innerHTML='<div class="search-empty"><strong>No matches yet.</strong><p>Try fewer words, a symptom, or a behavior such as “barking.”</p><a href="/contact/">Tell us what answer is missing →</a></div>';return;}
+    results.innerHTML=(answers.length?'<section><h3>Quick Answers <span>'+answers.length+'</span></h3><div class="search-result-grid">'+answers.map(function(item){return card(item.entry);}).join('')+'</div></section>':'')+(guides.length?'<section><h3>Deep-Dive Guides <span>'+guides.length+'</span></h3><div class="search-result-grid">'+guides.map(function(item){return card(item.entry);}).join('')+'</div></section>':'');
+  }
+  function openSearch(){
+    previousFocus=document.activeElement;
+    var mobileMenu=document.getElementById('mobileMenu'),mobileToggle=document.querySelector('.mobile-toggle');
+    if(previousFocus&&previousFocus.closest&&previousFocus.closest('.mobile-menu'))previousFocus=mobileToggle;
+    if(mobileMenu)mobileMenu.classList.remove('open');
+    if(mobileToggle){mobileToggle.setAttribute('aria-expanded','false');mobileToggle.setAttribute('aria-label','Open navigation');}
+    document.body.classList.remove('menu-open');dialog.hidden=false;document.body.classList.add('search-open');
+    var query=new URL(window.location.href).searchParams.get('q')||'';input.value=query;render();
+    loadEntries().then(render).catch(function(){hint.hidden=true;results.innerHTML='<div class="search-empty"><strong>Search is taking a break.</strong><p>Please try again, or browse the question library.</p><a href="/faq/">Browse all answers →</a></div>';});
+    window.setTimeout(function(){input.focus();},0);
+  }
+  function closeSearch(){
+    dialog.hidden=true;document.body.classList.remove('search-open');
+    var url=new URL(window.location.href);url.searchParams.delete('q');history.replaceState(null,'',url.pathname+url.search+url.hash);
+    if(previousFocus&&previousFocus.focus)previousFocus.focus();
+  }
+  document.querySelectorAll('[data-search-open]').forEach(function(button){button.addEventListener('click',openSearch);});
+  document.querySelectorAll('[data-search-close]').forEach(function(button){button.addEventListener('click',closeSearch);});
+  input.addEventListener('input',render);
+  dialog.querySelector('form').addEventListener('submit',function(event){event.preventDefault();var first=results.querySelector('a');if(first)first.click();});
+  document.addEventListener('keydown',function(event){
+    if(event.key==='/'&&dialog.hidden&&!/input|textarea|select/i.test(document.activeElement.tagName)){event.preventDefault();openSearch();}
+    if(event.key==='Escape'&&!dialog.hidden){event.preventDefault();closeSearch();}
+    if(event.key==='Tab'&&!dialog.hidden){var focusable=[].slice.call(dialog.querySelectorAll('button:not([hidden]),input,a')).filter(function(el){return el.offsetParent!==null;});if(!focusable.length)return;var first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}
+  });
+  if(new URL(window.location.href).searchParams.get('q'))openSearch();
+})();
+</script>
+<script>
+const BINDER_BUY_URL = '';
+const SUBSCRIBE_URL = 'https://dsdd-subscribe.morgan-2bf.workers.dev/subscribe';
+(function(){
+  function track(name){try{if(typeof window.clarity==='function')window.clarity('event',name);}catch(e){}}
+  function tag(key,val){try{if(typeof window.clarity==='function')window.clarity('set',key,String(val));}catch(e){}}
+  function escapeHtml(value){return String(value).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  // v: 1 = ready, 0.5 = partly, 0 = gap. Each question is worth 12.5 points.
+  var QUESTIONS=[
+    {id:'records',icon:'💉',q:'Could you find your dog\'s vaccination records in 5 minutes?',
+      opts:[['Yes, I have copies',1],['They\'re at the vet somewhere',0.5],['Not sure',0]],
+      gap:'Get copies of vaccination records',tip:'Ask your vet\'s office for a copy. Many can email a PDF. Boarding usually asks for proof, so ask your facility which records they require.',sec:'Dog profile'},
+    {id:'id',icon:'🏷️',q:'Are the ID tag and microchip details up to date?',
+      opts:[['Both are current',1],['One is, or I\'m not sure about the chip',0.5],['Not sure about either',0]],
+      gap:'Update the ID tag and microchip',tip:'Check the phone number on the tag. Then confirm the microchip registry has your current contact details.',sec:'Dog profile'},
+    {id:'feeding',icon:'🥣',q:'Is the feeding and medication routine written down?',
+      opts:[['Yes, amounts and times',1],['Partly',0.5],['It\'s all in my head',0]],
+      gap:'Write down meals and meds',tip:'Note the amount per meal, the times, and where the food lives. For meds, copy the label exactly as your vet prescribed.',sec:'Feeding and meds'},
+    {id:'contacts',icon:'☎️',q:'Are your vet and an emergency contact written down?',
+      opts:[['Yes, both',1],['Just the vet',0.5],['Not yet',0]],
+      gap:'List your vet and an emergency contact',tip:'Add your vet\'s name and phone, the nearest emergency vet, and one local person who can step in if you can\'t be reached.',sec:'Vet and emergency contacts'},
+    {id:'comfort',icon:'🛏️',q:'How does your dog settle in a crate or bed away from home?',
+      opts:[['Settles in fine',1],['Takes a while',0.5],['Haven\'t tried, or it\'s hard',0]],
+      gap:'Make the new space feel familiar',tip:'Pack their own bed and a worn T-shirt that smells like home. A practice night somewhere new helps too.',sec:'Packing by trip type'},
+    {id:'people',icon:'👋',q:'How does your dog handle new people?',
+      opts:[['Makes friends fast',1],['Warms up slowly',0.5],['Gets worried or wary',0]],
+      gap:'Introduce the sitter early',tip:'Book a meet-and-greet before the trip, so the sitter isn\'t a stranger on day one. Short, calm visits with treats help.',sec:'Behavior notes'},
+    {id:'apart',icon:'🏡',q:'Has your dog stayed apart from you before?',
+      opts:[['Yes, and it went well',1],['Yes, but it was a bit rough',0.5],['Never',0]],
+      gap:'Do a short practice run',tip:'Try a few hours or one night with the sitter first. If time apart seems really hard for your dog, ask your vet or a trainer for a plan.',sec:'Daily routine'},
+    {id:'trip',icon:'🧳',q:'What\'s the plan for this trip?',cols:true,
+      opts:[['Sitter at home',1,'sitter'],['Boarding',1,'boarding'],['Road trip with the dog',1,'road'],['Flying with the dog',1,'flying'],['Not decided yet',0,'']],
+      gap:'Pick the care option',tip:'Choose by dog, not by schedule. <a href="/blog/dog-boarding-vs-pet-sitter-holiday-care/">Compare boarding, sitters and bringing the dog</a>.',sec:'Packing by trip type'}
+  ];
+  var TRIP_LINE={sitter:'Includes a sitter-at-home packing list and house notes.',boarding:'Includes a boarding packing list and a profile page for the staff.',road:'Includes a road trip packing list.',flying:'Includes a flying packing list.'};
+  var TIERS=[
+    {min:80,name:'Pack your bags!',line:'Your dog is set up for a smooth handover. A quick final check and you\'re good to go.'},
+    {min:50,name:'Almost there',line:'A few small fixes and you\'re ready. Start with the two below.'},
+    {min:0,name:'Not quite yet',line:'No stress. A little prep now makes the handover much easier.'}
+  ];
+
+  var answers=[],step=0,KEYS='ABCDE';
+  var body=document.getElementById('qzBody'),count=document.getElementById('qzCount'),bar=document.getElementById('qzBar'),back=document.getElementById('qzBack');
+  var card=document.getElementById('qzCard'),intro=document.getElementById('qzIntro'),result=document.getElementById('result'),mailCard=document.getElementById('mailCard');
+
+  function renderQuestion(focus){
+    var Q=QUESTIONS[step];
+    count.textContent='Question '+(step+1)+' of '+QUESTIONS.length;
+    bar.style.width=Math.round(step/QUESTIONS.length*100)+'%';
+    back.hidden=step===0;
+    body.innerHTML='<div class="qz-ico" aria-hidden="true">'+Q.icon+'</div><h2 class="qz-q" id="qzQ" tabindex="-1">'+escapeHtml(Q.q)+'</h2><div class="qz-opts'+(Q.cols?' cols':'')+'" role="group" aria-labelledby="qzQ">'+
+      Q.opts.map(function(o,i){var picked=answers[step]===i;return '<button type="button" class="qz-opt'+(picked?' is-picked':'')+'" data-i="'+i+'" aria-pressed="'+picked+'"><span class="qz-key" aria-hidden="true">'+KEYS[i]+'</span><span>'+escapeHtml(o[0])+'</span></button>';}).join('')+'</div>';
+    if(focus){var h=document.getElementById('qzQ');if(h)h.focus({preventScroll:true});}
+  }
+  var busy=false;
+  body.addEventListener('click',function(e){
+    var btn=e.target.closest('.qz-opt');if(!btn||busy)return;
+    busy=true;answers[step]=+btn.getAttribute('data-i');
+    body.querySelectorAll('.qz-opt').forEach(function(b){b.classList.toggle('is-picked',b===btn);b.setAttribute('aria-pressed',String(b===btn));});
+    setTimeout(function(){busy=false;if(step<QUESTIONS.length-1){step++;renderQuestion(true);}else{finish();}},220);
+  });
+  back.addEventListener('click',function(){if(step>0){step--;renderQuestion(true);}});
+
+  function scoreOf(){
+    var sum=0;QUESTIONS.forEach(function(Q,i){sum+=Q.opts[answers[i]][1];});
+    return Math.round(sum*12.5);
+  }
+  function gapsOf(){
+    return QUESTIONS.map(function(Q,i){return {Q:Q,v:Q.opts[answers[i]][1],i:i};})
+      .filter(function(g){return g.v<1;})
+      .sort(function(a,b){return a.v-b.v||a.i-b.i;});
+  }
+  function gapCard(g,n){return '<div class="gap"><span class="gap-n" aria-hidden="true">'+n+'</span><h3>'+escapeHtml(g.Q.gap)+'</h3><p>'+g.Q.tip+'</p></div>';}
+
+  function finish(){
+    var score=scoreOf(),tier=TIERS.filter(function(t){return score>=t.min;})[0],gaps=gapsOf();
+    bar.style.width='100%';
+    document.getElementById('rsNum').textContent=score;
+    document.getElementById('rsRing').style.setProperty('--p',score);
+    document.getElementById('rsTier').textContent=tier.name;
+    document.getElementById('rsLine').textContent=gaps.length?tier.line:'No gaps found. Your dog is ready for a smooth handover.';
+    var free=gaps.slice(0,2),rest=gaps.slice(2);
+    document.getElementById('rsGapsTitle').textContent=free.length===0?'Your gaps':free.length===1?'Your top gap':'Your top 2 gaps';
+    document.getElementById('rsGaps').innerHTML=free.length?free.map(function(g,i){return gapCard(g,i+1);}).join(''):'<div class="gap-none">🎉 Nothing to fix. Write it all down for your sitter and enjoy the trip.</div>';
+    var locked=document.getElementById('rsLocked');
+    if(rest.length){
+      document.getElementById('rsLockedCards').innerHTML=rest.map(function(g,i){return gapCard(g,i+3);}).join('');
+      document.getElementById('rsLockText').textContent=rest.length===1?'1 more gap':rest.length+' more gaps';
+      locked.hidden=false;
+    }else{locked.hidden=true;}
+    var trip=QUESTIONS[7].opts[answers[7]][2],tripEl=document.getElementById('offerTrip');
+    if(trip&&TRIP_LINE[trip]){tripEl.textContent='🧳 '+TRIP_LINE[trip];tripEl.hidden=false;}else{tripEl.hidden=true;}
+    intro.hidden=true;card.hidden=true;result.hidden=false;mailCard.hidden=false;
+    document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('rsTier').focus({preventScroll:true});
+    tag('travel_ready_score',score);tag('travel_ready_tier',tier.name);
+    track('travel_ready_quiz_complete');
+  }
+  document.getElementById('rsRetake').addEventListener('click',function(){
+    answers=[];step=0;result.hidden=true;mailCard.hidden=true;intro.hidden=false;card.hidden=false;renderQuestion(false);
+    document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  // Buy button. Empty BINDER_BUY_URL means checkout isn't live yet.
+  var buy=document.getElementById('buyBtn');
+  if(BINDER_BUY_URL){buy.href=BINDER_BUY_URL;buy.textContent='Get the binder for $7';}
+  else{buy.href='#binder';buy.textContent='Coming soon';buy.classList.add('is-soon');buy.setAttribute('aria-disabled','true');}
+  buy.addEventListener('click',function(e){track('binder_buy_click');if(!BINDER_BUY_URL)e.preventDefault();});
+
+  // Email capture
+  var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var form=document.getElementById('mailForm'),input=document.getElementById('qzEmail'),trap=document.getElementById('qzWebsite'),msg=document.getElementById('qzEmailMsg'),wrap=document.getElementById('mailWrap'),button=form.querySelector('button'),label=button.textContent;
+  function setError(text){input.setAttribute('aria-invalid',text?'true':'false');msg.textContent=text||'';msg.classList.toggle('is-error',!!text);}
+  function showSuccess(email){
+    wrap.innerHTML='<div class="form-success" role="status" tabindex="-1"><strong>You\'re in! Your checklist is ready.</strong>We\'ll also send it to '+escapeHtml(email)+'.<br><a class="pill-btn orange" href="/travel-checklist/">Open the free checklist →</a></div>';
+    var box=wrap.querySelector('.form-success');if(box)box.focus();
+  }
+  input.addEventListener('input',function(){if(input.getAttribute('aria-invalid')==='true'&&EMAIL_RE.test(input.value.trim()))setError('');});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=input.value.trim();
+    if(!email){setError('Please enter your email address.');input.focus();return;}
+    if(!EMAIL_RE.test(email)){setError('That email doesn\'t look quite right. Please check it and try again.');input.focus();return;}
+    setError('');
+    if(trap.value){showSuccess(email);return;}
+    button.disabled=true;button.textContent='Sending...';
+    fetch(SUBSCRIBE_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:email,source:'travel-ready-quiz',page:location.pathname})})
+      .then(function(r){if(!r.ok)throw new Error('Signup failed with status '+r.status);track('travel_ready_email_submit');showSuccess(email);})
+      .catch(function(err){
+        console.error('[travel-ready] Signup request failed:',err);
+        button.disabled=false;button.textContent=label;
+        setError('Sorry, something went wrong and your signup did not go through. Please try again in a minute.');
+      });
+  });
+
+  renderQuestion(false);
+})();
+</script>
+</body>
+</html>
