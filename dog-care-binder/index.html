@@ -32,6 +32,10 @@
 .bd-tools .pill-btn{min-height:46px;font-size:.92rem;font-weight:900;padding:10px 20px;}
 .bd-clear{background:none;border:0;font:inherit;font-weight:800;font-size:.85rem;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer;color:var(--dark);}
 .bd-clear:hover{color:#c62828;}
+.bd-blank{font-weight:800;font-size:.85rem;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;color:var(--dark);}
+.bd-printhelp{margin:14px 0 0;background:#fff8e1;border:2px solid var(--dark);border-radius:14px;padding:12px 14px;font-size:.88rem;line-height:1.5;max-width:560px;}
+.bd-printhelp a{text-decoration:underline;font-weight:800;}
+.bd-end .bd-printhelp{margin:14px auto 0;text-align:left;}
 .bd-saved{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:.8rem;font-weight:800;background:#fff;border:2px solid var(--dark);border-radius:999px;padding:4px 12px;}
 .bd-saved.is-flash{background:#eafaf1;}
 .lm-wrap{max-width:860px;margin:0 auto;padding:22px 16px 52px;}
@@ -103,7 +107,7 @@
 }
 @media print{
   @page{size:letter;margin:.5in .55in;}
-  .nav,.mobile-menu,.site-search,.footer,.no-print,.bd-jump,.hero-badge,.bd-tools,.bd-saved,.row-x,.add-row,.bd-end,.bd-fine{display:none!important;}
+  .nav,.mobile-menu,.site-search,.footer,.no-print,.bd-jump,.hero-badge,.bd-tools,.bd-saved,.bd-printhelp,.row-x,.add-row,.bd-end,.bd-fine{display:none!important;}
   .print-only{display:block;}
   html,body{background:#fff!important;color:#000!important;}
   body{font-size:10.5pt;line-height:1.35;}
@@ -126,7 +130,8 @@
   .f input,.f textarea{display:none!important;}
   .pv{display:block;min-height:17pt;padding:2pt 0 1pt;font-size:10.5pt;font-weight:700;line-height:1.35;white-space:pre-wrap;word-break:break-word;}
   .pv.is-empty{border-bottom:.8pt solid #000;}
-  .pv-multi.is-empty{border:0;height:calc(var(--lines) * 19pt);background:repeating-linear-gradient(to bottom,transparent 0,transparent 18.2pt,#000 18.2pt,#000 19pt);}
+  .pv-multi.is-empty{border:0;padding:0;}
+  .pv-multi .ln{display:block;height:19pt;border-bottom:.8pt solid #000;}
   .bd-note{background:#fff;border:1pt solid #000;font-size:8.5pt;padding:5pt 8pt;margin-bottom:10pt;}
   .photo-box{display:flex;align-items:center;justify-content:center;width:1.9in;height:1.9in;border:1.2pt dashed #000;font-size:8pt;font-weight:800;color:#444;text-align:center;float:right;margin:0 0 8pt 14pt;}
   .rows{gap:6pt;}
@@ -192,8 +197,10 @@
     <p>Fill it in once. Print it. Hand it over. Bookmark this page to come back to it.</p>
     <div class="bd-tools">
       <button type="button" class="pill-btn dark" data-print>🖨️ Print or save as PDF</button>
+      <a class="bd-blank" href="/dog-care-binder/dog-care-binder-blank.pdf" download data-blank>Blank PDF to fill by hand</a>
       <button type="button" class="bd-clear" id="bdClear">Clear all</button>
     </div>
+    <p class="bd-printhelp" data-printhelp hidden>No print window? Some app browsers (Instagram, Facebook, TikTok) block printing. Open this page in Chrome or Safari and tap the button again, or use your browser menu: Share, then Print. Want it blank to fill in by hand? <a href="/dog-care-binder/dog-care-binder-blank.pdf" download>Download the blank PDF</a>.</p>
     <div class="bd-saved" id="bdSaved" aria-live="polite">💾 Saves on this device only</div>
   </div>
 </section>
@@ -391,6 +398,7 @@
 
   <div class="bd-end">
     <button type="button" class="pill-btn orange" data-print>🖨️ Print or save as PDF</button>
+    <p class="bd-printhelp" data-printhelp hidden>No print window? Some app browsers (Instagram, Facebook, TikTok) block printing. Open this page in Chrome or Safari and tap the button again, or use your browser menu: Share, then Print. Want it blank to fill in by hand? <a href="/dog-care-binder/dog-care-binder-blank.pdf" download>Download the blank PDF</a>.</p>
   </div>
   <p class="bd-fine">Your answers stay in this browser. Nothing is sent anywhere. General info only, not veterinary advice. For health questions, ask your vet. <a href="/disclaimer/">Disclaimer</a></p>
 </main>
@@ -533,7 +541,9 @@
   }
   function syncPv(el){
     var pv=el.parentNode&&el.parentNode.querySelector('.pv');if(!pv)return;
-    pv.textContent=el.value;pv.classList.toggle('is-empty',!el.value.trim());
+    var empty=!el.value.trim();
+    pv.textContent=el.value;pv.classList.toggle('is-empty',empty);
+    if(empty&&pv.classList.contains('pv-multi')){var n=parseInt(pv.style.getPropertyValue('--lines'),10)||2;pv.innerHTML=new Array(n+1).join('<span class="ln"></span>');}
   }
   function syncDogName(){
     var n=(data.v['dog-name']||'').trim()||'your dog';
@@ -597,8 +607,18 @@
     renderRows('meds');renderRows('contacts');fillStatic();
     saved.textContent='🧹 Binder cleared';
   });
-  document.querySelectorAll('[data-print]').forEach(function(b){b.addEventListener('click',function(){window.print();});});
-  window.addEventListener('beforeprint',function(){form.querySelectorAll('input[type="text"],textarea').forEach(syncPv);});
+  var printOpened=false;
+  window.addEventListener('afterprint',function(){printOpened=true;});
+  function showPrintHelp(btn){var scope=btn.closest('.bd-end')||btn.closest('.lm-hero-inner')||document;var box=scope.querySelector('[data-printhelp]');if(box)box.hidden=false;}
+  document.querySelectorAll('[data-print]').forEach(function(b){b.addEventListener('click',function(){
+    printOpened=false;var t0=Date.now();
+    try{window.print();}catch(e){showPrintHelp(b);return;}
+    // Desktop browsers block until the dialog closes; app browsers return at once and fire nothing.
+    if(Date.now()-t0>600)return;
+    setTimeout(function(){if(!printOpened)showPrintHelp(b);},1500);
+  });});
+  document.querySelectorAll('[data-blank]').forEach(function(a){a.addEventListener('click',function(){try{if(window.clarity)clarity('event','binder_blank_pdf')}catch(e){}});});
+  window.addEventListener('beforeprint',function(){printOpened=true;form.querySelectorAll('input[type="text"],textarea').forEach(syncPv);});
 
   renderRows('meds');renderRows('contacts');fillStatic();
 })();
