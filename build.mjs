@@ -100,6 +100,7 @@ const SLUGS = [
   'dog-boarding-vs-pet-sitter-holiday-care',
   'how-to-introduce-two-dogs-holidays-visiting-dog',
   'does-my-dog-need-a-coat-in-winter',
+  'how-to-dog-proof-your-christmas-tree',
 ];
 const urlFor = i => `/blog/${SLUGS[i]}/`;
 // display order: newest post first (by date), while keeping data index → SLUGS/postBodies aligned
