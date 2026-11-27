@@ -245,6 +245,7 @@
       <p class="offer-trip" id="offerTrip" hidden></p>
       <a class="buy-btn" id="buyBtn" href="#binder">Get the binder for $7</a>
       <p class="offer-fine">Fill it in on your phone or computer, then print or save as PDF.</p>
+      <p class="offer-fine" id="payNote" hidden>Payments processed securely by Messick Marketing, the company behind Doggy See, Doggy Do.</p>
     </div>
   </section>
 </div>
@@ -288,7 +289,7 @@
   </div>
   <p class="footer-disclosure">Doggy See, Doggy Do is reader supported. Some links on this site are affiliate links, and we may earn a commission when you buy through them at no extra cost to you. We are not veterinarians, and nothing here replaces advice from your own vet. <a href="/affiliate-disclosure/">Full disclosure</a> and <a href="/disclaimer/">disclaimer</a>.</p>
   <div class="footer-bottom">
-    <span>&copy; 2026 Doggy See, Doggy Do. Made with <span style="color:var(--red)">❤️</span> for dog people.</span>
+    <span>&copy; 2026 Doggy See, Doggy Do, a Messick Marketing brand. Made with <span style="color:var(--red)">❤️</span> for dog people.</span>
     <span class="footer-bottom-links"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms and Conditions</a></span>
   </div>
 </footer>
@@ -475,7 +476,7 @@ const SUBSCRIBE_URL = 'https://dsdd-subscribe.morgan-2bf.workers.dev/subscribe';
 
   // Buy button. Empty BINDER_BUY_URL means checkout isn't live yet.
   var buy=document.getElementById('buyBtn');
-  if(BINDER_BUY_URL){buy.href=BINDER_BUY_URL;buy.textContent='Get the binder for $7';}
+  if(BINDER_BUY_URL){buy.href=BINDER_BUY_URL;buy.textContent='Get the binder for $7';var payNote=document.getElementById('payNote');if(payNote)payNote.hidden=false;}
   else{buy.href='#binder';buy.textContent='Coming soon';buy.classList.add('is-soon');buy.setAttribute('aria-disabled','true');}
   buy.addEventListener('click',function(e){track('binder_buy_click');if(!BINDER_BUY_URL)e.preventDefault();});
 
