@@ -1,0 +1,67 @@
+{
+  "positive-reinforcement-dog-training": [
+    ["Reward the behavior you want, mark it precisely", "Use a consistent marker - a clicker, or a crisp word like \"yes\" - the instant the behavior happens."],
+    ["Pay well at first, then taper.", "When a behavior is brand new, reward every single time."],
+    ["Five minutes, several times a day, beats one marathon session.", "Dogs consolidate learning during rest, so frequent short reps with breaks outperform long grinds."]
+  ],
+  "raw-vs-kibble-vs-fresh-dog-food": [
+    ["Format is not the same as quality.", "Whatever you feed, it needs to be complete and balanced for your dog's life stage."],
+    ["Start with your dog, not the trend.", "A healthy young dog thriving on quality kibble has no medical reason to switch."],
+    ["Demand formulation, whatever you pick.", "Spend your energy on formulation quality and portion control, not on winning an internet argument."]
+  ],
+  "signs-your-dog-is-sick": [
+    ["Pain changes behavior before it changes anything you can see.", "Dogs rarely cry out; they just quietly stop doing things that hurt."],
+    ["Know your dog's baseline - their normal energy, appetite, and habits", "One skipped meal isn't a crisis; a clear pattern is."],
+    ["When in doubt, call your vet.", "For milder, isolated changes, call your veterinarian if you are unsure and monitor for persistence or additional symptoms."]
+  ],
+  "leash-reactive-dog-training-plan": [
+    ["Almost all reactivity training happens below threshold.", "Distance is your most powerful tool - use more of it than you think you need."],
+    ["The instant your dog sees the trigger, start feeding.", "If they won't eat, you're too close - back up."],
+    ["Shrink the gap a few feet at a time across multiple sessions", "Each new context is partly a fresh start, so drop back to a comfortable distance when you change the setting, then rebuild."]
+  ],
+  "first-30-days-with-a-new-puppy": [
+    ["Take them out on a schedule, reward wildly when they go outside", "Accidents are management failures, not defiance."],
+    ["The prime socialization window closes around 14 to 16 weeks", "Keep every experience positive and let your puppy approach at their own pace - never force them toward something that scares them."],
+    ["Young puppies need 18 to 20 hours of sleep a day", "When yours gets frantic, the answer is usually a nap, not more play."]
+  ],
+  "brushing-your-dogs-teeth": [
+    ["Never use human toothpaste.", "It often contains xylitol or fluoride, both of which are toxic to dogs, and dogs can't spit."],
+    ["Step 1: Make the paste a treat.", "For a few days, just let your dog lick a little dog toothpaste off your finger."],
+    ["A quick daily pass beats an occasional deep scrub.", "Plaque starts mineralizing into tartar within a couple of days, so frequency genuinely matters."]
+  ],
+  "how-to-teach-leave-it": [
+    ["Put a boring treat in your closed fist and present it to your dog.", "Always pay from the other hand, with something better."],
+    ["Stage 2: Add the words and the open hand", "Say \"leave it\" as you present the closed fist."],
+    ["Each stage should be easy before you advance.", "You just need higher-value rewards (real meat, cheese) to outbid the temptation, and more reps to build the habit."]
+  ],
+  "senior-dog-care-guide": [
+    ["Keeping your dog at a healthy weight dramatically reduces joint strain.", "Reluctance on stairs, hesitation jumping into the car, slowness to rise, or a new grumpiness when touched are all worth a vet conversation."],
+    ["Shorter, more frequent walks usually beat one long trek.", "Ramps or steps help dogs reach couches and cars without jarring impact."],
+    ["Twice-yearly checkups become genuinely valuable in the senior years", "Ask about baseline bloodwork so your vet has a reference point to spot changes."]
+  ],
+  "dog-food-label-decoder": [
+    ["Start with the AAFCO statement", "Before you read a single ingredient, find the nutritional adequacy statement, usually in small print on the back."],
+    ["Ingredients are listed by weight before cooking, heaviest first.", "A dry \"chicken meal\" further down the list may actually contribute more protein, because the water's already gone."],
+    ["Check that protein sources are named.", "Then ignore the front-of-bag buzzwords almost entirely."]
+  ],
+  "essential-dog-gear-guide": [
+    ["For most dogs, a good harness beats a collar for walking", "The real essentials are short: a well-fitted harness, a standard leash, ID, sensible bowls, enrichment toys, and a crate or defined space."],
+    ["Add a good bed and weather gear if your dog needs them.", "Buy for the dog in front of you and their actual needs, and you'll skip almost everything the industry hopes you'll impulse-buy."],
+    ["Skip the retractable leashes, the costumes, and the gadgets.", "A long line does the \"freedom\" job far better and more safely."]
+  ],
+  "dog-separation-anxiety-guide": [
+    ["Separation anxiety is panic, not misbehavior", "Setting up a camera to watch the first thirty minutes after you leave is the single most clarifying thing you can do."],
+    ["Start below the panic point.", "The key is never to push your dog into full distress during training."],
+    ["For tougher cases, bring in a pro and talk to your vet.", "Separation anxiety can be stubborn, and severe cases genuinely benefit from professional guidance."]
+  ],
+  "crate-training-101": [
+    ["Make it the best spot in the house", "Instead, set the crate up in a room where the family actually spends time, prop the door open, and let it become interesting."],
+    ["Go at the pace your dog can handle.", "A stuffed food toy or a long-lasting chew is your best friend here, because it turns crate time into a treat rather than a sentence."],
+    ["Never use the crate as punishment.", "A walk, some training, or a game before crate time makes settling almost automatic."]
+  ],
+  "beat-dog-boredom": [
+    ["Feeding from a plain bowl is a missed opportunity.", "Food puzzles, slow feeders, and stuffable toys make your dog earn dinner with their nose and brain."],
+    ["A slow sniffari beats a forced march.", "Scatter your dog's kibble across the lawn or a snuffle mat and let them hunt for it."],
+    ["Five minutes of training is real mental exercise.", "Teach a trick, a name for a specific toy, or a tidy \"go to your bed.\""]
+  ]
+}

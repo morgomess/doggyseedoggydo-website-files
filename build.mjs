@@ -15,6 +15,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import * as AL from './build/article-layout.mjs';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 const SITE = 'https://doggyseedoggydo.com';
@@ -185,7 +186,7 @@ const nav = active => `<nav class="nav">
       ${NAVLINKS.map(l => `<li><a href="${l.href}"${l.key === active ? ' class="active"' : ''}>${l.label}</a></li>`).join('\n      ')}
       <li><button type="button" class="nav-search" data-search-open aria-label="Search dog questions and guides"><span aria-hidden="true">⌕</span> Search</button></li>
     </ul>
-    <button type="button" class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu"><span aria-hidden="true">☰</span></button>
+    <div class="nav-right">${active === 'start' ? '' : '<a class="nav-start" href="/start/">Start Here</a>'}<button type="button" class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu"><span aria-hidden="true">☰</span></button></div>
   </div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
@@ -693,23 +694,33 @@ function buildArticle(i) {
   const upgrade = ARTICLE_UPGRADES[slug] || '';
   const contextualLinks = CONTEXTUAL_LINKS[slug] || [];
   const linkBlock = contextualLinks.length ? `<section class="article-next"><h2>Keep building on this</h2><ul>${contextualLinks.map(link => `<li><a href="${link[1]}">${esc(link[0])}</a></li>`).join('')}</ul></section>` : '';
-  const startBox = `<section class="article-next"><h2>Leaving your dog with a sitter or at boarding?</h2><p>Get the free Dog Travel and Sitter Checklist: what to pack, what to book, and what your sitter needs to know.</p><p><a class="pill-btn orange" href="/start/">Get the free checklist</a></p></section>`;
   const related = data.blogPosts.map((_, j) => j).filter(j => j !== i)
     .sort((a, b) => (data.blogPosts[b].tag === p.tag) - (data.blogPosts[a].tag === p.tag))
     .slice(0, 3).map(blogCard).join('\n');
-  const content = `<div class="hero-article">
-    <span class="badge article-badge" style="background:${p.tc};color:${p.tt};border-color:var(--dark)">${p.tag}</span>
-    <img src="${imgFor(p)}" alt="${esc(p.title)}" width="1000" height="562" fetchpriority="high" decoding="async">
-  </div>
-  <div class="article-wrap">
-    <a class="article-back" href="${primaryTopic ? topicUrl(primaryTopic) : '/blog/'}">← Back to ${primaryTopic ? primaryTopic.label : 'all posts'}</a>
-    <div class="article-head">
-      <h1>${esc(p.title)}</h1>
-      <div class="article-meta"><span>${p.date}</span><span>•</span><span>${p.read}</span><span>•</span>${primaryTopic ? `<a href="${topicUrl(primaryTopic)}">${primaryTopic.label}</a>` : `<span>${p.tag}</span>`}</div>
-      <div class="editorial-byline"><span class="editorial-mark" aria-hidden="true">🐾</span><span>By the <strong>Doggy See, Doggy Do Editorial Team</strong><br><a href="/editorial-standards/">How we research and review our content</a></span></div>
+  const [mainTitle, subTitle] = AL.splitTitle(p.title);
+  const [quick, rejected] = AL.checkQuick(QUICK[slug], body);
+  if (rejected.length) QUICK_REJECTS.push(`${slug}: ${rejected.length} bullet(s) not word for word, left out`);
+  if (!quick.length) QUICK_REJECTS.push(`${slug}: no quick answer box`);
+  const dressed = AL.dressBody(body);
+  const [bodyTop, bodyRest] = AL.splitForOffer(dressed.html);
+  const heroSrc = HERO_OVERRIDE[slug] || imgFor(p);
+  const content = `<div class="article-wrap at-art">
+    <div class="hero-article">
+      <span class="badge article-badge" style="background:${p.tc};color:${p.tt};border-color:var(--dark)">${p.tag}</span>
+      <img src="${heroSrc}" alt="${esc(p.title)}" width="1000" height="562" fetchpriority="high" decoding="async">
     </div>
-    <div class="article-body">${body}${upgrade}${linkBlock}${sources.length ? `<aside class="evidence-note" aria-label="Editorial review note"><strong>Educational information, not veterinary advice.</strong> This guide was checked against the sources below on ${EVIDENCE_REVIEWED}. A source review is not the same as review by a veterinarian who has examined your dog.</aside><section class="article-sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources &amp; further reading</h2><ol>${sources.map(source => `<li><a href="${source[2]}" target="_blank" rel="noopener">${esc(source[0])}</a><span>${esc(source[1])}</span></li>`).join('')}</ol><p>Sources support the core health, safety, or nutrition guidance in this article. <a href="/editorial-standards/">Read our editorial standards</a>.</p></section>` : ''}</div>
-    ${startBox}
+    <div class="article-head at-head">
+      <h1>${esc(mainTitle)}</h1>
+      ${subTitle ? `<p class="at-sub">${esc(subTitle)}</p>` : ''}
+      <div class="article-meta at-meta"><span>${p.date}</span><span aria-hidden="true">•</span><span>${p.read}</span><span aria-hidden="true">•</span><span>By the <a href="/editorial-standards/">Editorial Team</a></span></div>
+    </div>
+    ${AL.quickBox(quick.map(([a, b]) => [a.charAt(0).toUpperCase() + a.slice(1), b]))}
+    ${AL.tocBox(dressed.heads)}
+    <div class="article-body">${bodyTop}${bodyRest ? `</div>
+    ${AL.offerMid(AL.offerHeadline(slug, p.tag))}
+    <div class="article-body">${bodyRest}` : ''}${upgrade}${linkBlock}${sources.length ? `<aside class="evidence-note" aria-label="Editorial review note"><strong>Educational information, not veterinary advice.</strong> This guide was checked against the sources below on ${EVIDENCE_REVIEWED}. A source review is not the same as review by a veterinarian who has examined your dog.</aside><section class="article-sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources &amp; further reading</h2><ol>${sources.map(source => `<li><a href="${source[2]}" target="_blank" rel="noopener">${esc(source[0])}</a><span>${esc(source[1])}</span></li>`).join('')}</ol><p>Sources support the core health, safety, or nutrition guidance in this article. <a href="/editorial-standards/">Read our editorial standards</a>.</p></section>` : ''}</div>
+    ${AL.offerEnd()}
+    <p class="at-back"><a class="article-back" href="${primaryTopic ? topicUrl(primaryTopic) : '/blog/'}">← Back to ${primaryTopic ? primaryTopic.label : 'all posts'}</a></p>
     <div class="article-related">
       <h2 class="related-h">Keep reading</h2>
       <div class="grid-3">${related}</div>
@@ -717,7 +728,7 @@ function buildArticle(i) {
   </div>`;
   const jsonld = `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting',
-    headline: p.title, description: seo.desc || p.excerpt, image: SITE + imgFor(p),
+    headline: p.title, description: seo.desc || p.excerpt, image: SITE + heroSrc,
     datePublished: isoDate(p.date), dateModified: isoDate(p.date),
     author: { '@id': SITE + '/#organization' },
     publisher: { '@id': SITE + '/#organization' },
@@ -727,9 +738,17 @@ function buildArticle(i) {
   return page({
     title: seo.title || p.title,
     desc: seo.desc || p.excerpt, canonical: urlFor(i), active: 'blog', content, jsonld,
-    extraHead: `<link rel="preload" as="image" href="${imgFor(p)}" fetchpriority="high">`,
+    extraHead: `<link rel="preload" as="image" href="${heroSrc}" fetchpriority="high">`,
+    bodyJs: dressed.html !== bodyTop ? AL.OFFER_JS : '',
     breadcrumbs: [{ label: 'Blog', href: '/blog/' }, ...(primaryTopic ? [{ label: primaryTopic.label, href: topicUrl(primaryTopic) }] : []), { label: p.title, href: urlFor(i) }],
-  });
+  }).replace('<nav class="breadcrumbs"', '<nav class="breadcrumbs at-crumbs"');
+}
+const QUICK = AL.loadQuickAnswers(ROOT);
+const QUICK_REJECTS = [];
+// Heroes that show the article's own subject. Each new one needs Morgan's yes on the look.
+const HERO_OVERRIDE = { 'how-to-dog-proof-your-christmas-tree': '/images/christmas-tree.jpg' };
+for (const [from, to] of [['preview/article-test/hero.jpg', 'images/christmas-tree.jpg'], ['preview/article-test/checklist.png', 'images/checklist-sheet.png']]) {
+  if (!fs.existsSync(path.join(ROOT, to)) && fs.existsSync(path.join(ROOT, from))) fs.copyFileSync(path.join(ROOT, from), path.join(ROOT, to));
 }
 
 function buildFaq() {
@@ -1402,7 +1421,7 @@ button.cover-card{font:inherit;width:100%;color:inherit;-webkit-appearance:none;
   .stat-card .num{font-size:2rem;}
   .stat-card p{font-size:.58rem;line-height:1.35;}
 }
-`);
+` + AL.ARTICLE_CSS);
 write('index.html', buildHome());
 write('blog/index.html', buildBlogIndex());
 TOPIC_HUBS.forEach(topic => write(`topics/${topic.slug}/index.html`, buildTopicHub(topic)));
@@ -1425,4 +1444,5 @@ Disallow: /build/
 
 Sitemap: ${SITE}/sitemap.xml
 `);
+console.log(QUICK_REJECTS.length ? 'QUICK ANSWER CHECK:\n  ' + QUICK_REJECTS.join('\n  ') : 'QUICK ANSWER CHECK: all articles have word-for-word bullets.');
 console.log('Done. ' + (urls.length) + ' pages + styles.css + sitemap + robots.');
