@@ -52,9 +52,16 @@ export function dressBody(body) {
     let id = (attrs.match(/id="([^"]+)"/) || [])[1];
     if (!id) { id = slugify(inner) || 'section'; let n = 2; while (used.has(id)) id = slugify(inner) + '-' + n++; attrs = (attrs || '') + ` id="${id}"`; }
     used.add(id);
-    heads.push({ id, text: strip(inner) });
+    const plain = strip(inner);
+    const own = plain.match(/^\s*(\d+)[.)]\s+/);
+    if (own && !/class=/.test(attrs)) attrs += ' class="at-own-num"';
+    // In the contents list the badge is the number, so drop the written one when the two agree.
+    heads.push({ id, text: own && Number(own[1]) === heads.length + 1 ? plain.slice(own[0].length) : plain });
     return `<h2${attrs}>${inner}</h2>`;
   });
+  // one style of numbering per article: when the writer numbered the headings, no heading gets a
+  // badge, so a closing "The bottom line" does not show a lone yellow 9 after eight written numbers.
+  if (html.includes('class="at-own-num"')) html = html.replace(/<h2(?![^>]*\bclass=)([^>]*)>/g, '<h2$1 class="at-own-num">');
   html = html.replace(/<p><strong>(?!Related)/g, '<p class="at-step"><strong>');
   html = html.replace(/<p class="related">Related reading:\s*([\s\S]*?)(\.?)<\/p>/g, (all, link, dot) => `<p class="related"><span class="at-k">Related reading:</span> ${link}${dot ? '<span class="at-end">.</span>' : ''}</p>`);
   // A plain list right under a heading that says checklist, or after a "check each one off" line, becomes real tick boxes.
@@ -195,8 +202,10 @@ export const ARTICLE_CSS = `
 .at-art .article-body h2:not(#sources-title){counter-increment:sec;display:grid;grid-template-columns:34px 1fr;column-gap:11px;align-items:start;margin:36px 0 14px;padding-top:28px;border-top:2px solid var(--line);font-size:1.4rem;line-height:1.22;letter-spacing:-.01em;text-wrap:balance;}
 .at-art .article-body h2[id]{scroll-margin-top:66px;}
 .at-art .article-body h2:not(#sources-title)::before{content:counter(sec);display:grid;place-items:center;width:34px;height:34px;margin-top:-3px;background:var(--yellow);border:var(--border);border-radius:50%;box-shadow:2px 2px 0 var(--ink);font-family:var(--font-display);font-weight:400;font-size:1.2rem;letter-spacing:0;line-height:1;}
-.at-art .article-body .search-intent-section h2,.at-art .article-body .article-next h2{display:block;margin-top:0;padding-top:0;border-top:0;counter-increment:none;}
-.at-art .article-body .search-intent-section h2::before,.at-art .article-body .article-next h2::before{content:none;}
+.at-art .article-body .search-intent-section h2:not(#sources-title),.at-art .article-body .article-next h2:not(#sources-title){display:block;margin-top:0;padding-top:0;border-top:0;counter-increment:none;}
+.at-art .article-body .search-intent-section h2:not(#sources-title)::before,.at-art .article-body .article-next h2:not(#sources-title)::before{content:none;}
+.at-art .article-body h2.at-own-num:not(#sources-title){display:block;}
+.at-art .article-body h2.at-own-num:not(#sources-title)::before{content:none;}
 .at-art .article-body p.at-step>strong:first-child{font-weight:900;color:var(--ink);background:linear-gradient(transparent 60%,var(--mark) 60%,var(--mark) 93%,transparent 93%);-webkit-box-decoration-break:clone;box-decoration-break:clone;}
 .at-art .article-body p.at-step>strong:first-child::after{content:'\\A';white-space:pre;}
 .at-art .article-body p.related{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:52px;margin:2px 0 22px;padding:10px 44px 11px 18px;background:#fff;border-radius:10px;box-shadow:inset 5px 0 0 var(--orange),0 0 0 1.5px var(--line);font-size:.95rem;line-height:1.35;color:var(--ink);}
