@@ -157,6 +157,7 @@ const ORG_LD = `<script type="application/ld+json">${JSON.stringify({
 
 const NAVLINKS = [
   { href: '/', key: 'home', label: 'Home' },
+  { href: '/start/', key: 'start', label: 'Start Here' },
   { href: '/faq/', key: 'faq', label: 'How Do I...?' },
   { href: '/blog/', key: 'blog', label: 'Blog' },
   { href: '/resources/', key: 'resources', label: 'Resources' },
@@ -220,6 +221,7 @@ const footer = () => `<footer class="footer">
       <h2 class="footer-h">Explore</h2>
       <ul>
         <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start Here</a></li>
         <li><a href="/faq/">How Do I...</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li><a href="/resources/">Resources</a></li>
@@ -441,6 +443,15 @@ function buildHome() {
         <div class="stat-card"><div class="num">${data.faqData.reduce((a, c) => a + c.questions.length, 0)}+</div><p>Questions answered</p></div>
         <div class="stat-card"><div class="num">${data.blogPosts.length}</div><p>Deep-dive guides</p></div>
         <div class="stat-card"><div class="num">${data.resTraining.length + data.resHealth.length + data.resProducts.length}</div><p>Vetted resources</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div><h2>Going away? Start here.</h2><p class="sub">A free checklist for the sitter, the kennel or the car, plus our best guides in one place.</p></div>
+        <a class="pill-btn orange" href="/start/">Get the free checklist</a>
       </div>
     </div>
   </section>
@@ -682,6 +693,7 @@ function buildArticle(i) {
   const upgrade = ARTICLE_UPGRADES[slug] || '';
   const contextualLinks = CONTEXTUAL_LINKS[slug] || [];
   const linkBlock = contextualLinks.length ? `<section class="article-next"><h2>Keep building on this</h2><ul>${contextualLinks.map(link => `<li><a href="${link[1]}">${esc(link[0])}</a></li>`).join('')}</ul></section>` : '';
+  const startBox = `<section class="article-next"><h2>Leaving your dog with a sitter or at boarding?</h2><p>Get the free Dog Travel and Sitter Checklist: what to pack, what to book, and what your sitter needs to know.</p><p><a class="pill-btn orange" href="/start/">Get the free checklist</a></p></section>`;
   const related = data.blogPosts.map((_, j) => j).filter(j => j !== i)
     .sort((a, b) => (data.blogPosts[b].tag === p.tag) - (data.blogPosts[a].tag === p.tag))
     .slice(0, 3).map(blogCard).join('\n');
@@ -697,6 +709,7 @@ function buildArticle(i) {
       <div class="editorial-byline"><span class="editorial-mark" aria-hidden="true">🐾</span><span>By the <strong>Doggy See, Doggy Do Editorial Team</strong><br><a href="/editorial-standards/">How we research and review our content</a></span></div>
     </div>
     <div class="article-body">${body}${upgrade}${linkBlock}${sources.length ? `<aside class="evidence-note" aria-label="Editorial review note"><strong>Educational information, not veterinary advice.</strong> This guide was checked against the sources below on ${EVIDENCE_REVIEWED}. A source review is not the same as review by a veterinarian who has examined your dog.</aside><section class="article-sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources &amp; further reading</h2><ol>${sources.map(source => `<li><a href="${source[2]}" target="_blank" rel="noopener">${esc(source[0])}</a><span>${esc(source[1])}</span></li>`).join('')}</ol><p>Sources support the core health, safety, or nutrition guidance in this article. <a href="/editorial-standards/">Read our editorial standards</a>.</p></section>` : ''}</div>
+    ${startBox}
     <div class="article-related">
       <h2 class="related-h">Keep reading</h2>
       <div class="grid-3">${related}</div>
@@ -1400,7 +1413,7 @@ LEGAL.forEach(l => write(`${l.slug}/index.html`, buildLegal(l)));
 write('404.html', buildNotFound());
 
 // sitemap + robots
-const urls = ['/', '/blog/', '/faq/', '/resources/', ...TOPIC_HUBS.map(topicUrl), ...LEGAL.map(l => `/${l.slug}/`), ...SLUGS.map(s => `/blog/${s}/`)];
+const urls = ['/', '/start/', '/travel-ready/', '/blog/', '/faq/', '/resources/', ...TOPIC_HUBS.map(topicUrl), ...LEGAL.map(l => `/${l.slug}/`), ...SLUGS.map(s => `/blog/${s}/`)];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${SITE}${u}</loc><changefreq>monthly</changefreq></url>`).join('\n')}
