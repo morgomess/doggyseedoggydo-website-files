@@ -114,7 +114,7 @@ const TOPIC_HUBS = [
   { slug: 'dog-training-behavior', label: 'Training & Behavior', icon: '🎓', color: '#8B5CF6', title: 'Dog Training & Behavior Guides', desc: 'Positive, practical training plans for leash walking, recall, barking, reactivity, separation concerns, and everyday manners.', intro: 'Good training is clear, consistent, and humane. Work in small steps, reward the behavior you want, and choose the guide that matches the problem in front of you today.', match: post => post.tag === 'Training' },
   { slug: 'puppy-care', label: 'Puppy Care', icon: '🐶', color: '#FFD600', title: 'Puppy Care & Training Guides', desc: 'A practical starting point for puppy schedules, socialization, crate training, biting, potty training, and the first month home.', intro: 'Puppyhood moves quickly. Focus first on safety, predictable routines, gentle socialization, and short training sessions that make the right choice easy.', match: (post, slug) => post.tag === 'Puppies' || ['crate-training-101', 'how-to-teach-leave-it'].includes(slug) },
   { slug: 'senior-dogs', label: 'Senior Dogs', icon: '💛', color: '#FF9F1C', title: 'Senior Dog Care Guides', desc: 'Support an older dog’s comfort, mobility, health monitoring, enrichment, grooming, and changing daily needs.', intro: 'Aging is individual. Small changes in movement, appetite, sleep, behavior, or bathroom habits can matter, so pair thoughtful home care with regular veterinary checkups.', match: (post, slug) => post.tag === 'Seniors' || ['signs-your-dog-is-sick', 'how-much-exercise-does-your-dog-need-by-breed-and-age', 'how-to-trim-dog-nails-without-the-struggle', 'brushing-your-dogs-teeth'].includes(slug) },
-  { slug: 'seasonal-dog-safety', label: 'Seasonal Safety', icon: '☀️', color: '#00B8D9', title: 'Seasonal Dog Safety Guides', desc: 'Prepare your dog for heat, parasites, travel, routine changes, and other seasonal risks before they become emergencies.', intro: 'Weather, travel, parasites, and household schedules all change through the year. These checklists help you plan ahead and reduce avoidable risks.', match: (post, slug) => ['dog-summer-safety-heat-pavement-cooling', 'fleas-ticks-late-summer-prevention-dogs', 'dog-road-trip-safety-car-travel-tips', 'back-to-school-dog-separation-anxiety-prep', 'essential-dog-gear-guide'].includes(slug) },
+  { slug: 'seasonal-dog-safety', label: 'Seasonal Safety', icon: '☀️', color: '#00B8D9', title: 'Seasonal Dog Safety Guides', desc: 'Prepare your dog for cold, heat, holidays, travel, routine changes, and other seasonal risks before they become emergencies.', intro: 'Weather, holidays, travel, and household schedules all change through the year. These guides help you plan ahead and reduce avoidable risks.', match: (post, slug) => ['how-to-dog-proof-your-christmas-tree', 'does-my-dog-need-a-coat-in-winter', 'how-to-introduce-two-dogs-holidays-visiting-dog', 'dog-boarding-vs-pet-sitter-holiday-care', 'should-you-feed-your-dog-more-in-winter', 'why-is-my-dogs-skin-so-dry-in-winter', 'thanksgiving-foods-safe-for-dogs', 'road-salt-ice-melt-dog-paw-care-winter-routine', 'how-cold-is-too-cold-to-walk-your-dog', 'daylight-saving-time-dogs-adjust-routine-clocks-fall-back', 'halloween-dog-anxiety-management-plan-trick-or-treaters', 'dog-summer-safety-heat-pavement-cooling', 'fleas-ticks-late-summer-prevention-dogs', 'dog-road-trip-safety-car-travel-tips', 'back-to-school-dog-separation-anxiety-prep'].includes(slug) },
 ];
 const topicUrl = topic => `/topics/${topic.slug}/`;
 const topicPosts = topic => data.blogPosts.map((post, i) => ({ post, i, slug: SLUGS[i] })).filter(item => topic.match(item.post, item.slug));
@@ -260,7 +260,7 @@ function breadcrumbNav(items) {
   return `<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>${items.map((item, i) => `<li>${i === items.length - 1 ? `<span aria-current="page">${esc(item.label)}</span>` : `<a href="${item.href}">${esc(item.label)}</a>`}</li>`).join('')}</ol></nav>`;
 }
 
-function page({ title, desc, canonical, active, content, jsonld = '', bodyJs = '', extraHead = '', breadcrumbs = [] }) {
+function page({ title, desc, canonical, active, content, jsonld = '', bodyJs = '', extraHead = '', breadcrumbs = [], ogImage = '' }) {
   const breadcrumbLd = breadcrumbs.length ? `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [{ label: 'Home', href: '/' }, ...breadcrumbs].map((item, i) => ({
@@ -280,6 +280,7 @@ function page({ title, desc, canonical, active, content, jsonld = '', bodyJs = '
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${canonical}">
+<meta property="og:image" content="${SITE}${ogImage || '/images/hero.jpg'}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -737,7 +738,7 @@ function buildArticle(i) {
   })}</script>`;
   return page({
     title: seo.title || p.title,
-    desc: seo.desc || p.excerpt, canonical: urlFor(i), active: 'blog', content, jsonld,
+    desc: seo.desc || p.excerpt, canonical: urlFor(i), active: 'blog', content, jsonld, ogImage: heroSrc,
     extraHead: `<link rel="preload" as="image" href="${heroSrc}" fetchpriority="high">`,
     bodyJs: dressed.html !== bodyTop ? AL.OFFER_JS : '',
     breadcrumbs: [{ label: 'Blog', href: '/blog/' }, ...(primaryTopic ? [{ label: primaryTopic.label, href: topicUrl(primaryTopic) }] : []), { label: p.title, href: urlFor(i) }],
@@ -815,11 +816,11 @@ window.addEventListener('hashchange',openFromHash);
 function buildResources() {
   const sec = (num, title, items, cls, btn) =>
     `<div class="resource-section"><h2><span class="res-num">${num}</span> ${title}</h2><div class="grid-3">` +
-    items.map(i => `<div class="card resource-card${cls}">${cls ? '<span class="star-b">⭐</span>' : ''}<h3>${esc(i.n)}</h3><p>${esc(i.d)}</p><button class="${btn}">${btn === 'shop-btn' ? 'Shop Gear →' : 'Visit Site ↗'}</button></div>`).join('') +
+    items.map(i => `<div class="card resource-card${cls}">${cls ? '<span class="star-b">⭐</span>' : ''}<h3>${esc(i.n)}</h3><p>${esc(i.d)}</p>${i.u ? `<a class="${btn}" href="${i.u}" target="_blank" rel="noopener">Visit Site ↗</a>` : ''}</div>`).join('') +
     '</div></div>';
   const content = `<section class="hero-resources">
     <h1>Resources We<br>Actually Stand<br>Behind.</h1>
-    <p>Vetted links, trusted trainers, and products we've tested ourselves. Affiliate links marked with ⭐</p>
+    <p>Vetted links, trusted trainers, and gear we would put on our own dogs.</p>
   </section>
   <div class="disclosure-box">
     <strong>Heads up:</strong> links marked with a star (⭐) are affiliate links. If you buy through one, we may earn a small commission at no extra cost to you, and it never changes what we recommend or what you pay. <a href="/affiliate-disclosure/">Read the full disclosure</a>.
@@ -827,11 +828,11 @@ function buildResources() {
   <div id="resourcesContent">
     ${sec('①', 'Reputable Training Resources', data.resTraining, '', 'visit-btn')}
     ${sec('②', 'Health &amp; Vet Resources', data.resHealth, '', 'visit-btn')}
-    <div class="resource-section"><div class="product-wrap"><h2><span class="res-num">③</span> Favorite Pet Products ⭐</h2><div class="grid-3">${data.resProducts.map(i => `<div class="card resource-card product-card"><span class="star-b">⭐</span><h3>${esc(i.n)}</h3><p>${esc(i.d)}</p><button class="shop-btn">Shop Gear →</button></div>`).join('')}</div></div></div>
+    <div class="resource-section"><div class="product-wrap"><h2><span class="res-num">③</span> Favorite Pet Products</h2><div class="grid-3">${data.resProducts.map(i => `<div class="card resource-card product-card"><h3>${esc(i.n)}</h3><p>${esc(i.d)}</p></div>`).join('')}</div></div></div>
   </div>`;
   return page({
     title: 'Dog Resources & Recommended Products | Doggy See, Doggy Do',
-    desc: 'Vetted dog training resources, trusted health references, and pet products we have actually tested and recommend.',
+    desc: 'Vetted dog training resources, trusted health references, and the pet gear we would put on our own dogs.',
     canonical: '/resources/', active: 'resources', content,
     breadcrumbs: [{ label: 'Resources', href: '/resources/' }],
   });
@@ -1192,6 +1193,7 @@ write('styles.css', data.css.trim() + '\n' + `
 a.nav-logo{text-decoration:none;color:inherit;cursor:pointer;}
 a.blog-card{text-decoration:none;color:inherit;}
 a.pill-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;}
+a.visit-btn,a.shop-btn{text-decoration:none;display:inline-block;}
 a.article-back{text-decoration:none;display:inline-block;}
 .mobile-toggle{align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;line-height:1;}
 .mobile-toggle:focus-visible,.nav-links a:focus-visible,.mobile-menu a:focus-visible,.nav-search:focus-visible,.mobile-search:focus-visible,.search-close:focus-visible,.site-search-form:focus-within,.search-result:focus-visible{outline:3px solid var(--dark);outline-offset:3px;}

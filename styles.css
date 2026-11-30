@@ -506,6 +506,7 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: 1px; }
 a.nav-logo{text-decoration:none;color:inherit;cursor:pointer;}
 a.blog-card{text-decoration:none;color:inherit;}
 a.pill-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;}
+a.visit-btn,a.shop-btn{text-decoration:none;display:inline-block;}
 a.article-back{text-decoration:none;display:inline-block;}
 .mobile-toggle{align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;line-height:1;}
 .mobile-toggle:focus-visible,.nav-links a:focus-visible,.mobile-menu a:focus-visible,.nav-search:focus-visible,.mobile-search:focus-visible,.search-close:focus-visible,.site-search-form:focus-within,.search-result:focus-visible{outline:3px solid var(--dark);outline-offset:3px;}
