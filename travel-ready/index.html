@@ -130,6 +130,11 @@
   .offer-list{grid-template-columns:repeat(3,1fr);}
 }
 </style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1659541135632459');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1659541135632459&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 <nav class="nav">
@@ -505,7 +510,7 @@ const SUBSCRIBE_URL = 'https://dsdd-subscribe.morgan-2bf.workers.dev/subscribe';
     if(trap.value){showSuccess(email);return;}
     button.disabled=true;button.textContent='Sending...';
     fetch(SUBSCRIBE_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:email,source:'travel-ready-quiz',page:location.pathname})})
-      .then(function(r){if(!r.ok)throw new Error('Signup failed with status '+r.status);track('travel_ready_email_submit');showSuccess(email);})
+      .then(function(r){if(!r.ok)throw new Error('Signup failed with status '+r.status);track('travel_ready_email_submit');if(window.fbq)fbq('track','Lead',{content_name:'travel-ready-quiz'});showSuccess(email);})
       .catch(function(err){
         console.error('[travel-ready] Signup request failed:',err);
         button.disabled=false;button.textContent=label;
@@ -516,5 +521,6 @@ const SUBSCRIBE_URL = 'https://dsdd-subscribe.morgan-2bf.workers.dev/subscribe';
   renderQuestion(false);
 })();
 </script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(a&&window.fbq)fbq('track','InitiateCheckout',{content_name:'dog-care-binder',value:7,currency:'USD'});});</script>
 </body>
 </html>

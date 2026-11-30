@@ -27,7 +27,7 @@ const SOCIAL_LINKS = [
     icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>',
   },
 ];
-const LEGAL_UPDATED = 'September 3, 2026';
+const LEGAL_UPDATED = 'November 30, 2026';
 
 // ---------- 1. Extract content data + CSS from source ----------
 function extractData(srcPath) {
@@ -139,6 +139,14 @@ const COVER_ICONS = {
   stages: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="5"/><circle cx="6" cy="8" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="19" cy="8" r="2"/></svg>',
 };
 const BRAND_MARK = '<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="19" r="7"/><circle cx="7" cy="11" r="3"/><circle cx="13" cy="6" r="3"/><circle cx="21" cy="7" r="3"/><circle cx="26" cy="13" r="3"/></svg>';
+
+// Meta pixel, dataset "DSDD Website Data" in the Messick Marketing portfolio (2026-11-30). Measures our own boosted posts.
+const META_PIXEL = `<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1659541135632459');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1659541135632459&ev=PageView&noscript=1"></noscript>
+`;
 
 const CLARITY = `<script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -287,7 +295,7 @@ function page({ title, desc, canonical, active, content, jsonld = '', bodyJs = '
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-${extraHead ? extraHead + '\n' : ''}${CLARITY}${ORG_LD}${jsonld ? '\n' + jsonld : ''}${breadcrumbLd}
+${extraHead ? extraHead + '\n' : ''}${META_PIXEL}${CLARITY}${ORG_LD}${jsonld ? '\n' + jsonld : ''}${breadcrumbLd}
 </head>
 <body>
 ${nav(active)}
@@ -1073,10 +1081,13 @@ const LEGAL = [
 <p>We use <strong>Microsoft Clarity</strong> to understand how people actually use this site. Clarity records anonymized usage metrics and can replay anonymized session recordings and build heatmaps, which is how we learn that a section confuses everyone or that nobody scrolls far enough to reach the important part. Clarity sets cookies and processes data under Microsoft's own privacy terms. You can read the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a> for the details of what Microsoft does with it.</p>
 
 <h2>Fonts and other third parties</h2>
-<p>This site loads typefaces from Google Fonts, which means your browser makes a request to Google's servers and Google receives your IP address as part of that request. We do not run advertising networks on this site today. If that changes, this policy will be updated before it does.</p>
+<p>This site loads typefaces from Google Fonts, which means your browser makes a request to Google's servers and Google receives your IP address as part of that request. We do not show ads on this site.</p>
+
+<h2>Measuring our own promotions</h2>
+<p>We use the <strong>Meta Pixel</strong> to measure our own posts and promotions on Facebook and Instagram. When you visit, the pixel tells Meta which page you viewed, and if you sign up for the free checklist or open the checkout for the Dog Care Binder, it records that this happened (not your email address or payment details). Meta may connect this to your Facebook or Instagram account and use it to show our promotions to people likely to find them useful. Meta processes this data under its own terms; you can read the <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta Privacy Policy</a> and manage ad settings in your Facebook or Instagram account.</p>
 
 <h2>Cookies</h2>
-<p>Cookies are small files a site stores in your browser. Ours are used for analytics, not for advertising, and none of them are required for the site to work. You can block or delete cookies in your browser settings at any time and this site will keep functioning normally. Most browsers also offer a "do not track" signal; there is currently no industry-standard way for sites to honor it, so we do not claim to.</p>
+<p>Cookies are small files a site stores in your browser. Ours are used for analytics and for measuring our own promotions on Meta, and none of them are required for the site to work. You can block or delete cookies in your browser settings at any time and this site will keep functioning normally. Most browsers also offer a "do not track" signal; there is currently no industry-standard way for sites to honor it, so we do not claim to.</p>
 
 <h2>Affiliate links and tracking</h2>
 <p>Some links on this site are or will become affiliate links. When you click one, the retailer may set a cookie in order to credit the referral if you buy something. That cookie belongs to the retailer, not to us, and is governed by that retailer's privacy policy. We never see your payment information. See our <a href="/affiliate-disclosure/">Affiliate Disclosure</a> for how all of that works.</p>
