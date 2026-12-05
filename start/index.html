@@ -27,14 +27,17 @@
 </script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://doggyseedoggydo.com/#organization","name":"Doggy See, Doggy Do","url":"https://doggyseedoggydo.com/","logo":"https://doggyseedoggydo.com/favicon.svg","email":"doggysee.doggydo@yahoo.com","publishingPrinciples":"https://doggyseedoggydo.com/editorial-standards/","correctionsPolicy":"https://doggyseedoggydo.com/corrections/","sameAs":["https://www.instagram.com/doggysee.doggydo/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://doggyseedoggydo.com/"},{"@type":"ListItem","position":2,"name":"Start Here","item":"https://doggyseedoggydo.com/start/"}]}</script>
 <style>
 /* /start/ page-specific styles. Uses the site tokens from /styles.css. */
-.start-hero{background:var(--yellow);border-bottom:var(--border);padding:44px 16px 48px;}
-.start-hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:28px;align-items:center;}
-.start-hero .hero-badge{margin-bottom:16px;}
-.start-hero h1{font-size:clamp(2.2rem,9vw,4.6rem);line-height:.95;margin-bottom:16px;letter-spacing:1.2px;}
-.start-hero-copy>p{font-size:1.02rem;line-height:1.6;max-width:560px;}
-.start-hero-copy .start-jump{display:inline-block;margin-top:14px;font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;}
-.start-hero-copy .start-jump:hover{color:var(--orange);}
-.signup-card{background:#fff;border:3px solid var(--dark);border-radius:var(--radius);box-shadow:5px 5px 0 var(--dark);padding:22px 18px 20px;}
+.start-hero{background:var(--yellow);border-bottom:var(--border);padding:20px 16px 32px;}
+.start-hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr;grid-template-areas:"copy" "card" "more";gap:16px;align-items:center;}
+.start-hero-copy{grid-area:copy;}
+.signup-card{grid-area:card;}
+.start-hero-more{grid-area:more;display:flex;flex-direction:column;gap:10px;}
+.start-hero .hero-badge{margin-bottom:10px;}
+.start-hero h1{font-size:clamp(2.2rem,9vw,4.6rem);line-height:.95;margin-bottom:10px;letter-spacing:1.2px;}
+.start-hero-copy>p{font-size:1rem;line-height:1.5;max-width:560px;}
+.start-hero-more .start-jump{display:inline-block;font-weight:900;font-size:.92rem;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;}
+.start-hero-more .start-jump:hover{color:var(--orange);}
+.signup-card{background:#fff;border:3px solid var(--dark);border-radius:var(--radius);box-shadow:5px 5px 0 var(--dark);padding:18px 16px 16px;}
 .signup-kicker{display:inline-block;background:var(--orange);color:#fff;border:2px solid var(--dark);border-radius:999px;padding:3px 12px;font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;}
 .signup-card h2{font-family:var(--font-body);font-weight:900;letter-spacing:-.02em;font-size:1.45rem;line-height:1.2;margin-bottom:8px;}
 .signup-card>p{font-size:.92rem;line-height:1.55;color:#333;margin-bottom:12px;}
@@ -132,7 +135,8 @@
   .start-form .email-form button{width:auto;}
 }
 @media(min-width:960px){
-  .start-hero-inner{grid-template-columns:minmax(0,1.1fr) minmax(380px,.9fr);gap:48px;}
+  .start-hero-inner{grid-template-columns:minmax(0,1.1fr) minmax(380px,.9fr);grid-template-areas:"copy card" "more card";gap:20px 48px;}
+  .start-hero-more{align-self:start;}
   .start-hero .start-form .email-form{flex-direction:column;}
   .start-hero .start-form .email-form button{width:100%;}
   .guide-grid{grid-template-columns:repeat(3,1fr);gap:22px;}
@@ -192,21 +196,12 @@ fbq('init','1659541135632459');fbq('track','PageView');
 <section class="start-hero">
   <div class="start-hero-inner">
     <div class="start-hero-copy">
-      <div class="hero-badge"><span class="star" aria-hidden="true">✣</span> Free checklist</div>
-      <h1>Going away? Leave your dog with a plan.</h1>
-      <p>Get the free Dog Travel and Sitter Checklist by email: what to pack, and what your sitter needs to know.</p>
-      <a class="start-jump" href="/travel-ready/">Going away soon? Take the 1-minute travel quiz →</a>
-      <a class="start-jump" href="/travel-ready/#binder" data-source="start-hero-binder">Leaving your dog with a sitter? See the fill-in Dog Care Binder →</a>
-      <a class="start-jump" href="#start-here">Jump to the best guides ↓</a>
+      <div class="hero-badge"><span class="star" aria-hidden="true">✣</span> Free download</div>
+      <h1>Free Dog Travel Checklist</h1>
+      <p>What to pack, what to check before you leave, and what your sitter needs to know. Free by email in under a minute.</p>
     </div>
     <div class="signup-card">
-      <span class="signup-kicker">Free checklist</span>
-      <h2 id="heroSignupTitle">Get the free Dog Travel and Sitter Checklist</h2>
-            <ul class="signup-list">
-        <li>What to pack</li>
-        <li>What your sitter needs to know</li>
-        <li>Routines and contacts in one place</li>
-      </ul>
+      <h2 id="heroSignupTitle">Where should we send it?</h2>
       <div class="start-form" data-signup data-source="start-hero">
         <form class="email-form" novalidate aria-labelledby="heroSignupTitle">
           <label class="sr-only" for="heroEmail">Email address</label>
@@ -218,6 +213,10 @@ fbq('init','1659541135632459');fbq('track','PageView');
         <p class="form-fine">Free. Unsubscribe anytime.</p>
         <p class="form-fine">Rather not share your email? <a href="/travel-checklist/" data-source="start-hero-open">Open the checklist now</a>.</p>
       </div>
+    </div>
+    <div class="start-hero-more">
+      <a class="start-jump" href="/travel-ready/#binder" data-source="start-hero-binder">Leaving your dog with a sitter? See the fill-in Dog Care Binder →</a>
+      <a class="start-jump" href="#start-here">Or browse our best dog guides ↓</a>
     </div>
   </div>
 </section>
