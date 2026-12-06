@@ -502,7 +502,7 @@ function buildHome() {
     title: 'Doggy See, Doggy Do - Dog Parenting Resource Hub',
     desc: 'Straight answers to dog questions about puppy training, nutrition, health, grooming, and senior care. Practical advice that works.',
     canonical: '/', active: 'home', content, jsonld, bodyJs,
-    extraHead: '<link rel="preload" as="image" href="/images/hero.jpg" fetchpriority="high">',
+    extraHead: '<meta name=\'impact-site-verification\' value=\'890e7ebc-3dc3-410a-b5f3-5319a5a44f3d\'>\n<link rel="preload" as="image" href="/images/hero.jpg" fetchpriority="high">',
   });
 }
 
