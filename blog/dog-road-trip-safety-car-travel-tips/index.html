@@ -14,10 +14,10 @@
 <meta property="og:image" content="https://doggyseedoggydo.com/images/gear.jpg">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/styles.css">
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/bangers-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/nunito-normal-400-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Bangers';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/bangers-normal-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Bangers';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/bangers-normal-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/nunito-normal-400-900-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/nunito-normal-400-900-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
 <link rel="preload" as="image" href="/images/gear.jpg" fetchpriority="high">
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -184,13 +184,13 @@ fbq('init','1659541135632459');fbq('track','PageView');
     <div class="article-related">
       <h2 class="related-h">Keep reading</h2>
       <div class="grid-3"><a class="card blog-card" href="/blog/signs-your-dog-is-sick/" data-tag="Health">
-    <div class="card-img blog-img-health"><span class="badge" style="position:relative;z-index:1;margin:10px;background:#FF3B3B;color:#fff;border-color:var(--dark)">Health</span></div>
+    <div class="card-img card-img--lazy blog-img-health"><img class="card-photo" src="/images/health.jpg" alt="" loading="lazy" decoding="async"><span class="badge" style="position:relative;z-index:1;margin:10px;background:#FF3B3B;color:#fff;border-color:var(--dark)">Health</span></div>
     <div class="card-body"><div class="card-meta"><span>Mar 5, 2025</span><span>6 min read</span></div><h3>10 Signs Your Dog Is Trying to Tell You They're Sick</h3><p class="card-excerpt">Dogs can't tell you they're hurting, but their bodies send signals. Learn to read the subtle signs before a problem becomes a crisis.</p><span class="read-more">Read Full Article →</span></div></a>
 <a class="card blog-card" href="/blog/brushing-your-dogs-teeth/" data-tag="Health">
-    <div class="card-img blog-img-teeth"><span class="badge" style="position:relative;z-index:1;margin:10px;background:#FF3B3B;color:#fff;border-color:var(--dark)">Health</span></div>
+    <div class="card-img card-img--lazy blog-img-teeth"><img class="card-photo" src="/images/teeth.jpg" alt="" loading="lazy" decoding="async"><span class="badge" style="position:relative;z-index:1;margin:10px;background:#FF3B3B;color:#fff;border-color:var(--dark)">Health</span></div>
     <div class="card-body"><div class="card-meta"><span>Feb 15, 2025</span><span>6 min read</span></div><h3>Everything You Need to Know About Brushing Your Dog's Teeth</h3><p class="card-excerpt">Dental affects 80% of dogs by age 3. The good news: it's almost entirely preventable with the right routine.</p><span class="read-more">Read Full Article →</span></div></a>
 <a class="card blog-card" href="/blog/dog-separation-anxiety-guide/" data-tag="Health">
-    <div class="card-img blog-img-separation"><span class="badge" style="position:relative;z-index:1;margin:10px;background:#FF3B3B;color:#fff;border-color:var(--dark)">Health</span></div>
+    <div class="card-img card-img--lazy blog-img-separation"><img class="card-photo" src="/images/separation.jpg" alt="" loading="lazy" decoding="async"><span class="badge" style="position:relative;z-index:1;margin:10px;background:#FF3B3B;color:#fff;border-color:var(--dark)">Health</span></div>
     <div class="card-body"><div class="card-meta"><span>Jan 12, 2025</span><span>6 min read</span></div><h3>Separation Anxiety 101: A Complete Guide for Dog Parents</h3><p class="card-excerpt">Separation anxiety is one of the most common behavioral issues. Here's what works - and what definitely doesn't.</p><span class="read-more">Read Full Article →</span></div></a></div>
     </div>
   </div>

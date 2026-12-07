@@ -208,6 +208,11 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: 1px; }
 .blog-card .card-img .badge {
   position: absolute; top: 10px; left: 10px; font-size: 0.68rem; padding: 3px 10px;
 }
+/* Card photos load as lazy <img>s; the class background is switched off so it never downloads. */
+.blog-card .card-img.card-img--lazy { background-image: none; overflow: hidden; }
+.blog-card .card-img .card-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;
+}
 .blog-card .card-body { padding: 16px; }
 .blog-card .card-meta {
   font-size: 0.76rem; color: #999; font-weight: 600;
