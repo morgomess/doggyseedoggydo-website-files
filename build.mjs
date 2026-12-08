@@ -104,6 +104,7 @@ const SLUGS = [
   'how-to-dog-proof-your-christmas-tree',
   'staying-in-hotel-or-house-with-your-dog',
   'flying-with-a-small-dog-in-the-cabin',
+  'lost-dog-while-traveling',
 ];
 const urlFor = i => `/blog/${SLUGS[i]}/`;
 // display order: newest post first (by date), while keeping data index → SLUGS/postBodies aligned
