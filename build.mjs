@@ -109,7 +109,14 @@ const SLUGS = [
 const urlFor = i => `/blog/${SLUGS[i]}/`;
 // display order: newest post first (by date), while keeping data index → SLUGS/postBodies aligned
 const byDate = data.blogPosts.map((_, i) => i).sort((a, b) => new Date(data.blogPosts[b].date) - new Date(data.blogPosts[a].date));
-const imgFor = p => '/images/' + p.ic.replace('blog-img-', '') + '.jpg';
+// Heroes that show the article's own subject (build/hero-overrides.json), for the article page and
+// its blog cards. Anything not listed falls back to the tag picture named by the post's ic class.
+const HERO_OVERRIDE = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'build', 'hero-overrides.json'), 'utf8'))).filter(([k]) => !k.startsWith('_')));
+for (const [slug, src] of Object.entries(HERO_OVERRIDE)) {
+  if (!SLUGS.includes(slug)) throw new Error(`hero-overrides.json: no article with slug ${slug}`);
+  if (!fs.existsSync(path.join(ROOT, src.replace(/^\//, '')))) throw new Error(`hero-overrides.json: ${src} is missing`);
+}
+const imgFor = p => HERO_OVERRIDE[SLUGS[data.blogPosts.indexOf(p)]] || '/images/' + p.ic.replace('blog-img-', '') + '.jpg';
 
 const TOPIC_HUBS = [
   { slug: 'dog-health', label: 'Dog Health', icon: '🩺', color: '#FF3B3B', title: 'Dog Health & Wellness Guides', desc: 'Practical guides for spotting health changes, handling everyday care, and knowing when your dog needs veterinary help.', intro: 'Health advice is most useful when it helps you notice changes early and make a calm next-step decision. Start with the guides below, and contact your veterinarian whenever symptoms are severe, sudden, or worrying.', match: (post, slug) => ((post.tag === 'Health' || post.tag === 'Grooming') && !['dog-summer-safety-heat-pavement-cooling', 'fleas-ticks-late-summer-prevention-dogs', 'dog-road-trip-safety-car-travel-tips', 'back-to-school-dog-separation-anxiety-prep'].includes(slug)) || slug === 'how-much-exercise-does-your-dog-need-by-breed-and-age' },
@@ -757,8 +764,6 @@ function buildArticle(i) {
 }
 const QUICK = AL.loadQuickAnswers(ROOT);
 const QUICK_REJECTS = [];
-// Heroes that show the article's own subject. Each new one needs Morgan's yes on the look.
-const HERO_OVERRIDE = { 'how-to-dog-proof-your-christmas-tree': '/images/christmas-tree.jpg' };
 for (const [from, to] of [['preview/article-test/hero.jpg', 'images/christmas-tree.jpg'], ['preview/article-test/checklist.png', 'images/checklist-sheet.png']]) {
   if (!fs.existsSync(path.join(ROOT, to)) && fs.existsSync(path.join(ROOT, from))) fs.copyFileSync(path.join(ROOT, from), path.join(ROOT, to));
 }

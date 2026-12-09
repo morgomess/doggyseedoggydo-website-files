@@ -1,0 +1,12 @@
+{
+  "_note": "Article hero per slug, used for the article page and its blog cards. Shows the article's own subject (a still from its Reel, cropped by tools/dsdd-hero-crop.py in claude-memory). Slugs not listed fall back to the tag picture. dsdd-hero-sync.mjs adds new ones.",
+  "how-to-dog-proof-your-christmas-tree": "/images/christmas-tree.jpg",
+  "does-my-dog-need-a-coat-in-winter": "/images/dog-coat-winter.jpg",
+  "how-to-introduce-two-dogs-holidays-visiting-dog": "/images/introduce-two-dogs.jpg",
+  "sniffing-loose-leash-walking-tips": "/images/sniffing-walk.jpg",
+  "staying-in-hotel-or-house-with-your-dog": "/images/hotel-stay.jpg",
+  "flying-with-a-small-dog-in-the-cabin": "/images/flying-cabin.jpg",
+  "lost-dog-while-traveling": "/images/lost-dog-travel.jpg",
+  "dog-boarding-vs-pet-sitter-holiday-care": "/images/boarding-packing.jpg",
+  "how-cold-is-too-cold-to-walk-your-dog": "/images/cold-weather-walk.jpg"
+}
