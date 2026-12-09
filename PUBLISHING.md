@@ -16,8 +16,10 @@ Metricool worker; **blogs go through this routine instead.**
    - Convert each into the site's HTML (`<p class="lead">` intro, `<h2>` sections,
      `<ul>`, wire "Related:" mentions to real `/blog/<slug>/` links) and normalize
      to **US English** (source copy often comes back British/AU + Celsius).
-   - Generate a hero image per post (`images/<name>.jpg`, ~1000x562) — or set
-     `reuseImg` to an existing tag image as a fallback.
+   - Set `reuseImg` to the closest tag image as a stand-in hero. Since 2026-12-08 the article's
+     own Reel replaces it: the DSDD reels runner crops a still and `claude-memory/tools/dsdd-hero-sync.mjs`
+     adds it to `build/hero-overrides.json`. Do not hand-pick heroes here; `imageFrom` stays for a
+     picture Morgan has approved.
    - Write these into a manifest and run the injector (below).
    - Push to GitHub with Morgan's token (see [[github-powershell]] skill).
    - Write the live URL back to Airtable `Publishing Link` and set
