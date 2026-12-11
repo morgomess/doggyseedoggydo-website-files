@@ -182,7 +182,7 @@ fbq('init','1659541135632459');fbq('track','PageView');
       </div>
     </div>
     <div class="start-hero-more">
-      <a class="start-jump" href="/travel-ready/#binder" data-source="start-hero-binder">Leaving your dog with a sitter? See the fill-in Dog Care Binder →</a>
+      <a class="start-jump" href="/dog-care-binder-for-sitters/?src=start_hero" data-source="start-hero-binder">Leaving your dog with a sitter? See the fill-in Dog Care Binder →</a>
       <a class="start-jump" href="#start-here">Or browse our best dog guides ↓</a>
     </div>
   </div>
@@ -424,7 +424,7 @@ const SUBSCRIBE_URL = 'https://dsdd-subscribe.morgan-2bf.workers.dev/subscribe';
     msg.classList.toggle('is-error',!!text);
   }
   function showSuccess(wrap,email){
-    wrap.innerHTML='<div class="form-success" role="status" tabindex="-1"><strong>You\'re in! Your checklist is ready.</strong>We\'ll also send it to '+escapeHtml(email)+'.<br><a class="pill-btn orange" href="/travel-checklist/">Open the free checklist →</a><br><a class="pill-btn dark" href="/travel-ready/" data-source="start-success-quiz">Take the 1-minute travel quiz →</a></div>';
+    wrap.innerHTML='<div class="form-success" role="status" tabindex="-1"><strong>You\'re in! Your checklist is ready.</strong>We\'ll also send it to '+escapeHtml(email)+'.<br><a class="pill-btn orange" href="/travel-checklist/">Open the free checklist →</a><br><a class="pill-btn dark" href="/travel-ready/" data-source="start-success-quiz">Take the 1-minute travel quiz →</a><br><a href="/dog-care-binder-for-sitters/?src=start_thankyou" data-source="start-success-binder" style="display:inline-block;margin-top:10px;font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px">Leaving soon? See the Dog Care Binder ($7) →</a></div>';
     var box=wrap.querySelector('.form-success');
     if(box)box.focus();
   }

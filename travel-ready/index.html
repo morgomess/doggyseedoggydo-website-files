@@ -255,7 +255,7 @@ fbq('init','1659541135632459');fbq('track','PageView');
       </ul>
       <p class="offer-trip" id="offerTrip" hidden></p>
       <a class="buy-btn" id="buyBtn" href="#binder">Get the binder for $7</a>
-      <p class="offer-fine">Fill it in on your phone or computer, then print or save as PDF.</p>
+      <p class="offer-fine">Fill it in on your phone or computer, then print or save as PDF. <a href="/dog-care-binder-for-sitters/?src=quiz_result" style="text-decoration:underline;font-weight:800">See every page first →</a></p>
       <p class="offer-fine" id="payNote" hidden>Payments processed securely by Messick Marketing, the company behind Doggy See, Doggy Do.</p>
     </div>
   </section>
@@ -488,7 +488,7 @@ const SUBSCRIBE_URL = 'https://dsdd-subscribe.morgan-2bf.workers.dev/subscribe';
 
   // Buy button. Empty BINDER_BUY_URL means checkout isn't live yet.
   var buy=document.getElementById('buyBtn');
-  if(BINDER_BUY_URL){buy.href=BINDER_BUY_URL;buy.textContent='Get the binder for $7';var payNote=document.getElementById('payNote');if(payNote)payNote.hidden=false;}
+  if(BINDER_BUY_URL){buy.href=BINDER_BUY_URL+(BINDER_BUY_URL.indexOf('?')<0?'?':'&')+'client_reference_id=quiz_result';buy.textContent='Get the binder for $7';var payNote=document.getElementById('payNote');if(payNote)payNote.hidden=false;}
   else{buy.href='#binder';buy.textContent='Coming soon';buy.classList.add('is-soon');buy.setAttribute('aria-disabled','true');}
   buy.addEventListener('click',function(e){track('binder_buy_click');if(!BINDER_BUY_URL)e.preventDefault();});
 
