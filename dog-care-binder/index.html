@@ -6,6 +6,8 @@
 <title>Your Dog Care Binder | Doggy See, Doggy Do</title>
 <meta name="description" content="Your fill-in, printable Dog Care Binder for the sitter or boarding team.">
 <meta name="robots" content="noindex, follow">
+<script>/* Arriving from a finished Stripe order: keep the order id, take it out of the address before anything records or bookmarks it. */
+(function(){var p=new URLSearchParams(location.search),s=p.get('session_id')||'';if(!s)return;if(/^cs_live_[A-Za-z0-9]+$/.test(s))window.dsddOrder=s;p.delete('session_id');var q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);})();</script>
 <link rel="canonical" href="https://doggyseedoggydo.com/dog-care-binder/">
 <meta name="theme-color" content="#FFD600">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -154,6 +156,10 @@
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1659541135632459');fbq('track','PageView');
+/* One Purchase per order. Skipped on a device that opened the sales page with ?src=owner_test. */
+(function(){var o=window.dsddOrder;if(!o)return;try{if(localStorage.getItem('dsdd-owner')||localStorage.getItem('dsdd-order')===o)return;localStorage.setItem('dsdd-order',o);}catch(e){}
+fbq('track','Purchase',{content_name:'dog-care-binder',content_ids:['dog-care-binder'],content_type:'product',num_items:1,value:7,currency:'USD'},{eventID:'purchase_binder_'+o});
+try{if(window.clarity)clarity('event','binder_purchase');}catch(e){}})();
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1659541135632459&ev=PageView&noscript=1"></noscript>
 </head>

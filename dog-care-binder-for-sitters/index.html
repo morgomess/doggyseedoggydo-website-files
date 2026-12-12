@@ -214,6 +214,8 @@ fbq('init','1659541135632459');fbq('track','PageView');
   // so Stripe shows which link and which page sold each binder. Arriving links add ?src=<source>;
   // without one, the app they tapped from (facebook, instagram, pinterest).
   var from=(new URLSearchParams(location.search).get('src')||(document.referrer.match(/facebook|instagram|pinterest/i)||[''])[0].toLowerCase()||'direct').replace(/[^A-Za-z0-9_-]/g,'').slice(0,60)||'direct';
+  // Morgan's own test orders: this device never counts as a sale on the binder page.
+  if(from==='owner_test'){try{localStorage.setItem('dsdd-owner','1');}catch(e){}}
   function track(name){try{if(typeof window.clarity==='function')window.clarity('event',name);}catch(e){}}
   // Tell Meta once when a visitor reaches what the $7 covers, so ads can find more people who read that far.
   (function(){var t=document.getElementById('getTitle');if(!t||!window.fbq||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){o.disconnect();fbq('track','ViewContent',{content_name:'dog-care-binder',value:7,currency:'USD'});}});o.observe(t);})();
