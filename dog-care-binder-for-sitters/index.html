@@ -211,8 +211,9 @@ fbq('init','1659541135632459');fbq('track','PageView');
 <script>
 (function(){
   // Source tags: every buy link carries client_reference_id = <button>-<where the visitor came from>,
-  // so Stripe shows which link and which page sold each binder. Arriving links add ?src=<source>.
-  var from=(new URLSearchParams(location.search).get('src')||'direct').replace(/[^A-Za-z0-9_-]/g,'').slice(0,60)||'direct';
+  // so Stripe shows which link and which page sold each binder. Arriving links add ?src=<source>;
+  // without one, the app they tapped from (facebook, instagram, pinterest).
+  var from=(new URLSearchParams(location.search).get('src')||(document.referrer.match(/facebook|instagram|pinterest/i)||[''])[0].toLowerCase()||'direct').replace(/[^A-Za-z0-9_-]/g,'').slice(0,60)||'direct';
   function track(name){try{if(typeof window.clarity==='function')window.clarity('event',name);}catch(e){}}
   try{if(typeof window.clarity==='function')window.clarity('set','arrived_from',from);}catch(e){}
   document.querySelectorAll('a.buy-btn[data-src]').forEach(function(a){
