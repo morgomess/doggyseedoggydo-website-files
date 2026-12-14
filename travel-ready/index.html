@@ -488,7 +488,10 @@ const SUBSCRIBE_URL = 'https://dsdd-subscribe.morgan-2bf.workers.dev/subscribe';
 
   // Buy button. Empty BINDER_BUY_URL means checkout isn't live yet.
   var buy=document.getElementById('buyBtn');
-  if(BINDER_BUY_URL){buy.href=BINDER_BUY_URL+(BINDER_BUY_URL.indexOf('?')<0?'?':'&')+'client_reference_id=quiz_result';buy.textContent='Get the binder for $7';var payNote=document.getElementById('payNote');if(payNote)payNote.hidden=false;}
+  var origin=(new URLSearchParams(location.search).get('src')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);
+  var quizSource='quiz_result'+(origin?'-'+origin:'');
+  if(origin){tag('quiz_origin',origin);document.querySelectorAll('a[href="/dog-care-binder-for-sitters/?src=quiz_result"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('src',quizSource);a.href=u.toString();});}
+  if(BINDER_BUY_URL){buy.href=BINDER_BUY_URL+(BINDER_BUY_URL.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(quizSource);buy.textContent='Get the binder for $7';var payNote=document.getElementById('payNote');if(payNote)payNote.hidden=false;}
   else{buy.href='#binder';buy.textContent='Coming soon';buy.classList.add('is-soon');buy.setAttribute('aria-disabled','true');}
   buy.addEventListener('click',function(e){track('binder_buy_click');if(!BINDER_BUY_URL)e.preventDefault();});
 
