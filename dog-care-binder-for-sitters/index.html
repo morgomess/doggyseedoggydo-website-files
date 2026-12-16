@@ -220,9 +220,19 @@ fbq('init','1659541135632459');fbq('track','PageView');
   // Tell Meta once when a visitor reaches what the $7 covers, so ads can find more people who read that far.
   (function(){var t=document.getElementById('getTitle');if(!t||!window.fbq||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){o.disconnect();fbq('track','ViewContent',{content_name:'dog-care-binder',value:7,currency:'USD'});}});o.observe(t);})();
   try{if(typeof window.clarity==='function')window.clarity('set','arrived_from',from);}catch(e){}
+  // HOLIDAY5 (Dec 2026): readers from the list email see $5 and Stripe opens with the code on. Ends with the code.
+  var deal=from==='list'&&Date.now()<Date.UTC(2026,11,25,4,59);
+  if(deal){
+    var p=document.querySelector('.sp-price');p.textContent='$5';p.setAttribute('aria-label','Price: 5 dollars, usually 7');
+    document.querySelector('.sp-buy-row p').textContent='Usually $7. Your HOLIDAY5 code is already on. Ends December 24.';
+    document.getElementById('getTitle').textContent='What you get for $5';
+    document.querySelector('.sp-steps li').textContent='Pay $5 through Stripe. The code is already on.';
+  }
   document.querySelectorAll('a.buy-btn[data-src]').forEach(function(a){
-    var u=new URL(a.href);u.searchParams.set('client_reference_id',a.getAttribute('data-src')+'-'+from);a.href=u.toString();
-    a.addEventListener('click',function(){track('binder_buy_click');track('binder_buy_click_'+a.getAttribute('data-src'));if(window.fbq)fbq('track','InitiateCheckout',{content_name:'dog-care-binder',value:7,currency:'USD'});});
+    var u=new URL(a.href);u.searchParams.set('client_reference_id',a.getAttribute('data-src')+'-'+from);
+    if(deal){u.searchParams.set('prefilled_promo_code','HOLIDAY5');a.textContent='Get the binder for $5';}
+    a.href=u.toString();
+    a.addEventListener('click',function(){track('binder_buy_click');track('binder_buy_click_'+a.getAttribute('data-src'));if(window.fbq)fbq('track','InitiateCheckout',{content_name:'dog-care-binder',value:deal?5:7,currency:'USD'});});
   });
 })();
 </script>
