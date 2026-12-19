@@ -68,6 +68,9 @@
   .sp-hero-inner{grid-template-columns:1.25fr 1fr;align-items:center;gap:32px;}
   .sp-list{grid-template-columns:1fr 1fr;}
 }
+.sp-peek{display:block;margin:14px 0 0;max-width:560px;max-height:118px;overflow:hidden;background:#fff;border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);}
+.sp-peek img{display:block;width:100%;height:auto;padding:10px 12px 0;}
+@media(min-width:720px){.sp-peek{max-height:230px;}}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -89,6 +92,7 @@ fbq('init','1659541135632459');fbq('track','PageView');
       <div class="hero-badge"><span class="star" aria-hidden="true">✣</span> The Dog Care Binder</div>
       <h1>Leave your dog with a sitter and stop wondering what you forgot.</h1>
       <p class="sp-lede">Meals, meds, the routine, the vet and the house notes, all on one page. Fill it in once, then print it or hand over your phone, and go.</p>
+      <a class="sp-peek" href="#seeTitle"><img src="print-feeding.png" width="1080" height="1217" alt="The top of a printed binder page titled Feeding and meds, filled in for a sample dog."></a>
     </div>
     <div class="sp-buy">
       <div class="sp-buy-row">
