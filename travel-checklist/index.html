@@ -180,7 +180,7 @@ fbq('init','1659541135632459');fbq('track','PageView');
       <div class="ck-meter-label"><span>Your progress</span><span id="ckDone">0 of 0 done</span></div>
       <div class="ck-bar"><span id="ckBar"></span></div>
     </div>
-    <p class="no-print" style="margin-top:16px"><a class="pill-btn orange" href="/travel-ready/" data-source="checklist-top-quiz">Is your dog travel-ready? Take the 1-minute quiz →</a></p>
+    <p class="no-print" style="margin-top:16px"><a class="pill-btn orange" href="/travel-ready/?src=checklist_top" data-source="checklist-top-quiz">Is your dog travel-ready? Take the 1-minute quiz →</a></p>
   </div>
 </section>
 
@@ -283,8 +283,9 @@ fbq('init','1659541135632459');fbq('track','PageView');
     <span class="ck-kicker">The Dog Care Binder</span>
     <h2 id="teaserTitle">Want it all filled in and ready to hand over?</h2>
     <p>One printable binder for your sitter or boarding team. Profile, meals, meds, routine and contacts, all in one place.</p>
-    <a class="pill-btn orange" href="/travel-ready/">Take the 1-minute travel quiz →</a>
-    <p class="ck-fine"><a href="/dog-care-binder-for-sitters/?src=checklist_teaser">Or see the binder pages first ($7)</a></p>
+    <a class="pill-btn orange" href="/dog-care-binder-for-sitters/?src=checklist_teaser" data-source="checklist-bottom-binder">See the binder pages ($7) →</a>
+    <p class="ck-fine"><a href="/travel-ready/?src=checklist_bottom" data-source="checklist-bottom-quiz">Not sure what you still need? Take the free readiness quiz.</a></p>
+    <p class="ck-fine"><button type="button" id="ckShare" class="pill-btn">Share this free checklist</button></p><p class="ck-fine" id="ckShareStatus" role="status" hidden></p>
   </aside>
 
   <p class="ck-fine no-print">General info only, not veterinary advice. For health questions, ask your vet. <a href="/disclaimer/">Disclaimer</a></p>
@@ -418,6 +419,20 @@ fbq('init','1659541135632459');fbq('track','PageView');
   var boxes=[].slice.call(document.querySelectorAll('.ck-item input[type="checkbox"]'));
   var bar=document.getElementById('ckBar'),done=document.getElementById('ckDone');
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function track(name){try{if(typeof window.clarity==='function')window.clarity('event',name);}catch(e){}}
+  var origin=(new URLSearchParams(location.search).get('src')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,28);
+  if(origin){try{if(typeof window.clarity==='function')window.clarity('set','checklist_origin',origin);}catch(e){}
+    document.querySelectorAll('a[href*="?src=checklist_"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('src',u.searchParams.get('src')+'-'+origin);a.href=u.toString();});}
+  document.querySelectorAll('a[data-source]').forEach(function(a){var source=a.getAttribute('data-source');if(source.indexOf('checklist-')===0)a.addEventListener('click',function(){track(source.replace(/-/g,'_')+'_click');});});
+  var started=boxes.some(function(b){return !!state[b.id];}),completed=boxes.length>0&&boxes.every(function(b){return !!state[b.id];});
+  var share=document.getElementById('ckShare'),status=document.getElementById('ckShareStatus'),shareUrl=location.origin+'/travel-checklist/?src=shared_checklist';
+  if(share)share.addEventListener('click',function(){
+    function success(){track('checklist_share_success');status.hidden=false;status.textContent='Checklist shared or link copied.';}
+    function fallback(){status.hidden=false;status.textContent='Copy this link: '+shareUrl;}
+    if(navigator.share){navigator.share({title:'Free Dog Travel and Sitter Checklist',url:shareUrl}).then(success).catch(function(e){if(e.name!=='AbortError')fallback();});}
+    else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareUrl).then(success).catch(fallback);}
+    else fallback();
+  });
   function update(){
     var n=boxes.filter(function(b){return b.checked;}).length;
     done.textContent=n+' of '+boxes.length+' done';
@@ -429,13 +444,13 @@ fbq('init','1659541135632459');fbq('track','PageView');
   }
   boxes.forEach(function(b){
     if(state[b.id])b.checked=true;
-    b.addEventListener('change',function(){if(b.checked)state[b.id]=1;else delete state[b.id];save();update();});
+    b.addEventListener('change',function(){if(b.checked)state[b.id]=1;else delete state[b.id];save();update();if(b.checked&&!started){started=true;track('checklist_started');}if(!completed&&boxes.length&&boxes.every(function(x){return x.checked;})){completed=true;track('checklist_completed');}});
   });
   document.getElementById('ckReset').addEventListener('click',function(){
     if(!window.confirm('Clear all your ticks on this checklist?'))return;
     boxes.forEach(function(b){b.checked=false;});state={};save();update();
   });
-  document.querySelectorAll('[data-print]').forEach(function(btn){btn.addEventListener('click',function(){window.print();});});
+  document.querySelectorAll('[data-print]').forEach(function(btn){btn.addEventListener('click',function(){track('checklist_print_click');window.print();});});
   update();
 })();
 </script>
