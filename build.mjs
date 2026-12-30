@@ -1076,42 +1076,53 @@ const LEGAL = [
   },
   {
     slug: 'privacy',
+    updated: 'December 30, 2026',
     label: 'Privacy Policy',
     title: 'Privacy Policy | Doggy See, Doggy Do',
     desc: 'What Doggy See, Doggy Do collects, what we do not collect, the analytics we use, and how to exercise your privacy rights.',
     h1: 'Privacy Policy',
     kicker: 'What we collect, what we do not, and how to make us stop.',
-    body: `<p class="lead">Short version: we do not ask you for anything. There is no account to create, no newsletter signup, and nothing to buy on this site. What we do collect is anonymous usage data that tells us which articles are worth writing more of.</p>
+    body: `<p class="lead">Short version: you can read everything here without telling us who you are. If you join a list, we keep your email address so we can send what you asked for. If you buy the Dog Care Binder, Stripe handles the payment and we never see your card number. We also collect usage data that tells us which pages help.</p>
 
-<h2>What we do not collect</h2>
-<p>We do not ask for your name, your address, your phone number, or your payment details, because there is nowhere on this site to give them to us. We do not run a newsletter, we do not sell anything directly, and we do not have user accounts. If you email us, we have your email address, because that is how email works. We use it to answer you and nothing else.</p>
+<h2>What you give us</h2>
+<p><strong>Your email address, if you join a list.</strong> That means the free travel checklist, the travel quiz, or the waitlist for the New Dog First 30 Days Planner. We also keep which list you joined and when. Our signup forms ask for nothing else.</p>
+<p><strong>Your order details, if you buy the Dog Care Binder.</strong> You pay on a page run by Stripe. Stripe shares the details of your order with us, such as your name, your email address, and what you paid. We never see your full card number.</p>
+<p><strong>Your message, if you write to us.</strong> We use your email address to answer you.</p>
+<p>There are no user accounts on this site.</p>
+
+<h2>What stays on your device</h2>
+<p>What you type into the Dog Care Binder, and the boxes you tick on the travel checklist, are saved in your own browser. They are not sent to us. Clearing your browser data erases them, so print or save a copy of anything you want to keep.</p>
+
+<h2>Emails from us</h2>
+<p>If you ask for the free checklist or take the travel quiz and leave your email, we send you the checklist, a few follow-up emails, and occasional emails about dog care and our own products, such as the Dog Care Binder. If you join the planner waitlist, we email you when the planner is ready, or if we decide not to make it.</p>
+<p>Our lists are kept and sent by <strong>MailerLite</strong>, which also tells us whether an email was opened and which links were clicked. Every list email has an unsubscribe link. You can read the <a href="https://www.mailerlite.com/legal/privacy-policy" target="_blank" rel="noopener">MailerLite Privacy Policy</a>. Payments are covered by the <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe Privacy Policy</a>.</p>
 
 <h2>What is collected automatically</h2>
-<p>Like nearly every website, ours records basic technical information when you visit: the pages you look at, roughly how long you stay, the site or search that sent you, your browser and device type, and a general geographic area derived from your IP address. This is aggregate and is not used to work out who you are.</p>
+<p>Like nearly every website, ours records basic technical information when you visit: the pages you look at, roughly how long you stay, the site or search that sent you, your browser and device type, and a general geographic area derived from your IP address. We look at it to see how the site is used, not to work out who you are.</p>
 
 <h2>Analytics</h2>
 <p>We use <strong>Microsoft Clarity</strong> to understand how people actually use this site. Clarity records anonymized usage metrics and can replay anonymized session recordings and build heatmaps, which is how we learn that a section confuses everyone or that nobody scrolls far enough to reach the important part. Clarity sets cookies and processes data under Microsoft's own privacy terms. You can read the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a> for the details of what Microsoft does with it.</p>
 
-<h2>Fonts and other third parties</h2>
-<p>This site loads typefaces from Google Fonts, which means your browser makes a request to Google's servers and Google receives your IP address as part of that request. We do not show ads on this site.</p>
+<h2>Ads on this site</h2>
+<p>We do not show other companies' ads on this site.</p>
 
 <h2>Measuring our own promotions</h2>
-<p>We use the <strong>Meta Pixel</strong> to measure our own posts and promotions on Facebook and Instagram. When you visit, the pixel tells Meta which page you viewed, and if you sign up for the free checklist or open the checkout for the Dog Care Binder, it records that this happened (not your email address or payment details). Meta may connect this to your Facebook or Instagram account and use it to show our promotions to people likely to find them useful. Meta processes this data under its own terms; you can read the <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta Privacy Policy</a> and manage ad settings in your Facebook or Instagram account.</p>
+<p>We use the <strong>Meta Pixel</strong> to measure our own posts and promotions on Facebook and Instagram. When you visit, the pixel tells Meta which page you viewed, and if you join one of our lists, read what the Dog Care Binder includes, open its checkout, or buy it, it records that this happened (not your email address or payment details). Meta may connect this to your Facebook or Instagram account and use it to show our promotions to people likely to find them useful. Meta processes this data under its own terms; you can read the <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta Privacy Policy</a> and manage ad settings in your Facebook or Instagram account.</p>
 
 <h2>Cookies</h2>
 <p>Cookies are small files a site stores in your browser. Ours are used for analytics and for measuring our own promotions on Meta, and none of them are required for the site to work. You can block or delete cookies in your browser settings at any time and this site will keep functioning normally. Most browsers also offer a "do not track" signal; there is currently no industry-standard way for sites to honor it, so we do not claim to.</p>
 
 <h2>Affiliate links and tracking</h2>
-<p>Some links on this site are or will become affiliate links. When you click one, the retailer may set a cookie in order to credit the referral if you buy something. That cookie belongs to the retailer, not to us, and is governed by that retailer's privacy policy. We never see your payment information. See our <a href="/affiliate-disclosure/">Affiliate Disclosure</a> for how all of that works.</p>
+<p>Some links on this site are or will become affiliate links. When you click one, the retailer may set a cookie in order to credit the referral if you buy something. That cookie belongs to the retailer, not to us, and is governed by that retailer's privacy policy. We never see what you pay them with. See our <a href="/affiliate-disclosure/">Affiliate Disclosure</a> for how all of that works.</p>
 
 <h2>Children</h2>
 <p>This site is written for adults who own dogs. It is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child has provided us with personal information, write to us and we will delete it.</p>
 
 <h2>How long data is kept</h2>
-<p>Analytics data is retained by our analytics provider under its own retention schedule. Emails you send us are kept as long as they are useful for answering you and keeping a record of the conversation, and are deleted on request.</p>
+<p>Analytics data is retained by our analytics provider under its own retention schedule. If you join a list, we keep your email address until you ask us to delete it. Unsubscribing stops the emails, and we keep a record that you unsubscribed so we do not email you again. Order records are kept as long as we need them for taxes and support. Emails you send us are kept as long as they are useful for answering you and keeping a record of the conversation, and are deleted on request.</p>
 
 <h2>Your rights</h2>
-<p>Depending on where you live, you may have the right to know what personal information is held about you, to get a copy of it, to have it corrected or deleted, and to opt out of its sale or sharing. We do not sell personal information, and we never have. To exercise any of these rights, email ${mail} with "Privacy Request" in the subject line. We will not treat you differently for asking.</p>
+<p>Depending on where you live, you may have the right to know what personal information is held about you, to get a copy of it, to have it corrected or deleted, and to opt out of its sale or sharing. We do not sell personal information for money, and we never have. The Meta Pixel does share visit data with Meta for advertising, which some state laws count as sharing. To exercise any of these rights, email ${mail} with "Privacy Request" in the subject line. We will not treat you differently for asking.</p>
 
 <h2>Security</h2>
 <p>This site is served over HTTPS. That said, no method of transmission over the internet is completely secure, and we cannot guarantee absolute security of anything sent to us by email.</p>
@@ -1191,7 +1202,7 @@ function buildLegal(l) {
   <div class="article-wrap">
     <div class="article-body legal-body">
       ${l.body}
-      <p class="legal-updated">Last updated: ${LEGAL_UPDATED}</p>
+      <p class="legal-updated">Last updated: ${l.updated || LEGAL_UPDATED}</p>
       ${legalNav(l.slug)}
     </div>
   </div>`;
