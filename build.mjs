@@ -109,6 +109,7 @@ const SLUGS = [
   'what-to-write-down-for-your-dog-sitter',
   'how-to-choose-a-dog-sitter-you-can-trust',
   'dog-behavior-after-boarding-or-sitter',
+  'how-to-give-a-dog-a-pill',
 ];
 const urlFor = i => `/blog/${SLUGS[i]}/`;
 // display order: newest post first (by date), while keeping data index → SLUGS/postBodies aligned
